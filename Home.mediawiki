@@ -1,0 +1,467 @@
+'''Welcome to the sdflex-ironic-driver and sflexutils wiki!'''
+
+
+Beginning with Superdome Flex firmware bundle 3.10.164, OpenStack Ironic (Rocky release) with the Ironic hardware type '''sdflex-redfish''' (provided by sdflex-ironic-driver version 1.0.0) and '''sdflexutils''' library (version 1.0.0) using RMC management Redfish features enable the following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type .
+
+* Secure boot - enables configuring Secure Boot on the node, OS provisioning, and boot OS in secure boot mode.
+* Directed LAN boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified TFTP boot file url only.
+* BIOS settings - provides mechanism to set the specified values for the BIOS parameters.
+* Firmware update - provides a utility to update the complex firmware and nPar firmware.
+* RAID configuration - provides an in-band RAID configuration functionality for both create and delete logical volumes.
+* Hardware disk erase - provides an in-band disk erase functionality with the specified pattern using the respective storage controller utility.
+
+
+
+== Prerequisites ==
+
+* Install and configure Openstack Ironic Rocky release. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure
+
+
+
+== Installing sdflexutils and sdflex-ironic-driver ==
+
+1. Install sdflexutils PyPI module:
+ pip install sdflexutils
+2. Install sdflex-ironic-driver PyPI module:
+ pip install sdflex-ironic-driver
+
+'''NOTE: '''sdflexutils library is required to be installed prior to installing sdflex-ironic-driver.
+
+
+
+== Enabling Openstack Ironic with sdflex-redfish hardware type ==
+
+1. Add the following to the existing ironic.conf configuration.
+ [DEFAULT]
+ enabled_management_interfaces = redfish,sdflex-redfish 
+ enabled_power_interfaces = redfish,sdflex-redfish 
+ enabled_boot_interfaces = pxe,sdflex-redfish 
+ enabled_bios_interfaces = no-bios,sdflex-redfish 
+ enabled_hardware_types = redfish,sdflex-redfish
+2. Restart the OpenStack Ironic conductor service.<br><br>
+3. Run the following command to ensure sdflex-redfish is listed.
+ openstack baremetal driver list
+
+== <span style="color:#000000;">Provisioning OS with secure boot enabled</span> ==
+
+1. Register the OpenStack Ironic node:
+
+ openstack baremetal node create --driver sdflex-redfish --driver-info redfish_address=https://<RMC IP> --driver-info redfish_system_id=/ redfish/v1/Systems/<Partition ID> --driver-info redfish_username=<admin user> --driver-info redfish_password=<admin password>
+
+'''NOTE: ''' Both IPv4 and IPv6 are supported for RMC IP.<br>
+
+To see the node is registered, use the following command
+ openstack baremetal node list
+
+2. Set redfish_verify_ca to '''False''':
+ openstack baremetal set <Node UUID> --driver-info redfish_verify_ca="False"
+
+
+3. Create the OpenStack Ironic port:
+ openstack baremetal port create --node <Node UUID> <MAC address of the chassis NIC connected to network>
+
+For example:
+ openstack baremetal port create --node e482148c-20c9-4362-bbbf-22247b227f9d 08:00:69:17:ac:7a
+
+4. Create a neutron port:
+ openstack port create --mac-address <MAC address of the chassis NIC connected to network> --network <network> <Port name>
+
+For example:
+ openstack port create --mac-address 08:00:69:17:ac:7a --network private VIFport
+
+5. Associate the neutron port (VIFport) to the OpenStack Ironic port:
+ openstack baremetal port set <Ironic port> --extra vif_port_id=<Neutron port>
+
+For example:
+ openstack baremetal port set f8efa703-94de-4e9b-b26d-cc108967b26d --extra vif_port_id= 7efd9df0-65a3-458c-9d5e-d9302c40a0bd
+
+6. Set the boot_mode and boot_interface:
+ openstack baremetal node set <Node UUID> --property capabilities='boot_mode:uefi'
+ openstack baremetal node set <Node UUID> --property boot_interface=sdflex-redfish
+
+7. Set the boot_option and secure_boot:
+<div style="margin-left:0.9882in;margin-right:0in;">For netboot with secure boot enabled:</div>
+ openstack baremetal node set <Node UUID> --instance-info capabilities='{"boot_option": "netboot", "secure_boot": "true"}'
+
+For localboot with secure boot enabled:
+ openstack baremetal node set <Node UUID> --property capabilities='boot_option:local'
+ openstack baremetal node set <Node UUID> --instance-info capabilities='{"boot_option:"local", "secure_boot": "true"}'
+
+8. Set the hardware details to Ironic node properties:
+ openstack baremetal node set <Node UUID> --property cpus=<No. of CPUs> --property memory_mb=<Memory size> --property local_gb=<local storage size> --property cpu_arch=<cpu architecture>
+
+For example:
+ openstack baremetal node set e482148c-20c9-4362-bbbf-22247b227f9d --property cpus=4 --property memory_mb=2048 –property local_gb=20 --property cpu_arch=x86_64
+
+'''NOTE: '''Ironic Inspector can be configured to automatically fetch hardware details and populate in Ironic node properties. For example:
+ openstack baremetal node inspect <Node UUID>
+
+9. Set the Glance IDs of deploy images (ramdisk and kernel).
+ openstack baremetal node set <Node UUID> --driver-info deploy_ramdisk=<Glance ID of deploy ramdisk> --driver-info deploy_kernel=<Glance ID of deploy kernel>
+
+For example:
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driverinfo deploy_ramdisk=b28e2d32-806e-46ad-8c1b-1f5e1b764bad --driver-info deploy_kernel=a9a82fc6-85e7-4b23-b54c-fcb022ef5c9a
+
+
+10. Set the user OS image details:
+ openstack baremetal node set <Node UUID> --instance-info image_source=<Glance ID of secure bootable user OS image> --instance-info root_gb=<size>
+
+For example:
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --instance-info image_source=93d99e9d-80ec-4612-81b7-a53224c5584d --instance-info root_gb=25
+
+
+11. Perform node validation:
+ openstack baremetal node validate <Node UUID>
+
+
+12. Move the ironic node provision state to manage:
+ openstack baremetal node manage <Node UUID>
+
+13. Move the ironic node provision state to provide:
+ openstack baremetal node provide <Node UUID>
+'''NOTE: '''If automated_clean is set to true in ironic.conf, an automated clean will be performed.
+
+14. Provision the OS:
+ openstack baremetal node deploy <Node UUID>
+
+Once the OS provisioning is complete, it:
+Moves the ironic node provision state to active.
+Initiates the OS boot.
+The OS boots up in secure boot mode.
+
+
+'''NOTE: '''Un provisioning the node (undeploy) disables the secure boot on the partition and node state moves to available.
+
+ openstack baremetal node undeploy <Node UUID>
+
+
+== Provisioning OS with Directed LAN boot configured ==
+
+1. Complete steps 1 through 9 of one of the following tasks:
+* '''Provisioning OS with secure boot enabled '''
+* '''Installing an OS with Netboot as a boot option '''(refer to document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’])
+
+2. Set directed_lanboot in driver_info of the ironic node.
+ openstack baremetal node set <node-uuid> --driver_info directed_lanboot=True 
+
+3. Set directed_lan_data in the driver_info of the ironic node.
+ openstack baremetal node set <node-uuid> --driver_info directed_lanboot_data='{"UrlBootFile": "<tftp bootfile url>"}'
+
+For example:
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lanboot=True
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info 
+ directed_lan_data='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
+
+4. Continue with the remaining steps (steps 13 to 15) of the provision task. OS boots up with Directed LAN boot configured.
+
+
+== Managing BIOS configuration ==
+
+BIOS setting can be applied on the node using manual cleaning step. The required BIOS settings can be provided through the settings argument which contains a list of BIOS options to be applied, each BIOS option is a dictionary with name and value keys.
+
+Sample names and value keys are as follows:
+ "BootSlots": "3,5",
+ "HThread": "on",
+ "RASMode": "on",
+ "UrlBootFile": "tftp://1.2.3.4/tftp/bootx.efi",
+ "UrlBootFile2": "tftp://1.2.3.5/tftp/bootx.efi"
+
+'''Procedure'''
+1. Create the ironic node and change the provision-state to manage.
+2. Apply BIOS setting:
+Using JSON string:
+
+ openstack baremetal node clean <node> --clean-steps ‘[{“interface”: “bios”, “step”: “apply_configuration”, “args” :{ “settings”: [{“name”: “name”, “value”:“value”},{“name”: “name”, “value”: “value”}]}}]’
+
+Using a file (prepare a file with json data):
+
+ openstack baremetal node clean <node> --clean-steps my-clean-steps.json
+
+After cleaning the Ironic node, check the BIOS configuration. For more information, see <u>'''Retrieving BIOS settings'''</u>.
+
+== Retrieving BIOS settings ==
+
+1. Retrieve the BIOS configuration:
+
+ openstack baremetal node bios setting list <node-uuid>
+
+For example:
+ openstack baremetal node bios setting list 138ded88-6d10-4d05-8a97-0e2875d7377e
+
+2. To get a specified BIOS setting:
+
+ openstack baremetal node bios setting show <node-uuid> <setting-name>
+
+For example:
+ openstack baremetal node bios setting show 138ded88-6d10-4d05-8a97-0e2875d7377e BootSlots
+
+'''NOTE: '''If -f json is added as suffix to above commands, it returns BIOS settings in json format.
+
+
+== Retrieving BIOS settings ==
+
+1. Retrieve the BIOS configuration:
+ openstack baremetal node bios setting list <node-uuid>
+For example:
+ openstack baremetal node bios setting list 138ded88-6d10-4d05-8a97-0e2875d7377e
+
+2. To get a specified BIOS setting:
+ openstack baremetal node bios setting show <node-uuid> <setting-name>
+For example:
+ openstack baremetal node bios setting show 138ded88-6d10-4d05-8a97-0e2875d7377e BootSlots
+'''NOTE: '''If -f json is added as suffix to above commands, it returns BIOS settings in json format.
+
+
+== Updating Superdome Flex Server firmware ==
+
+1. Copy the following python code in to a script sdflex-firmware-udpate.py and save it.
+ import argparse
+ import logging
+ from sdflexutils import client
+ LOG = logging.getLogger()
+ LOG.setLevel(logging.DEBUG)
+ stream_handler = logging.StreamHandler()
+ LOG.addHandler(stream_handler)
+ parser = argparse.ArgumentParser(
+     formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+ parser.add_argument('rmcip',
+                         help='IP address of the Superdome Flex RMC')
+ parser.add_argument('username',
+                         help='User name of the Superdome Flex RMC')
+ parser.add_argument('password',
+                         help='User password of the Superdome Flex RMC')
+ parser.add_argument('fw_bundle_url',
+                         help='url of the firmware bundle')
+ parser.add_argument('--reinstall', default=False,
+                         help='Force reinstall firmware')
+ parser.add_argument('--exclude_npar_fw', default=False,
+                         help='exclude updating npar firmware')
+ args = parser.parse_args()
+ rmc_ip = 'https://' + args.rmcip
+ partition = 'redfish/v1/Systems'
+ client_obj = client.SDFlexClient(rmc_ip, args.username, args.password,
+                                  partition)
+ client_obj.update_firmware(args.fw_bundle_url, bool(args.reinstall),
+                            bool(args.exclude_npar_fw))
+
+
+
+
+2. Run the utility sdflex-firmware-udpate.py with following parameters using the python version 2.7 or above:
+
+ python sdflex-firmware-udpate.py rmc_ip=<RMC IP Address> username=<administrater user name> password=<administrator password> url=<firmware bundle url>
+This command updates the complex firmware and nPar firmware in online and offline modes. For more details on firmware update feature of the Superdome Flex server, refer to ''HPE Superdome Flex Server Administration Guide''.
+
+
+== <span style="color:#000000;">RAID Configuration and Disk Erase</span> ==
+
+The in-band clean step features RAID configuration and Disk erase require the following utilities and drivers to be present in the Deploy ramdisk (agent ramdisk). Make sure that these components are installed in the deploy ramdisk image.
+* sdflexutils library
+* The respective RAID controller utilities and drivers from the Superdome Flex CustomISO for IO<br />
+
+Here is an example of installing these components in to the deploy ramdisk
+# Open the deploy ramdisk <br />
+##Copy the deploy ramdisk to current directory
+##create a mount directory and unpack the deploy ramdisk in to mount directory<pre>
+ mkdir mount</pre><pre>
+ cd mount</pre><pre>
+ sudo gunzip < <original_ramdisk_name> | sudo cpio -i --make-directories</pre>
+# Copy and Install the required components <br />
+## Download sdflexutils pypi module
+## Copy respective driver and the utility rpms based on the deploy ramdisk OS as per table1 and table2 below from the HPE Superdome Flex Server I/O Service Pack ISO available at "http://www.hpe.com/support/superdome-flexsoftware" and labeled “Software—CD”.
+## Perform chroot, install sdflexutils, required rpms and then exit<pre>
+ sudo chroot .</pre><pre>
+ pip install sdflexutils</pre><pre>
+ rpm ivh <respective rpm></pre><pre>
+ rpm – ivh <respective rpm></pre><pre>
+ exit</pre>
+# Re-pack the deploy ramdisk. The following command will generate the new deploy ramdisk with given name<pre>
+ sudo find . | sudo cpio --quiet -H newc -o | sudo gzip -9 -n > ../<new_ramdisk_name></pre>
+
+'''Table 1: HPE 3154 ‐ 8e, 3162-8i /e RAID Controller'''
+
+
+{| style="border-spacing:0;width:6.5625in;"
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Type'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Name'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Version'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''rpm name'''
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Utility
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Linux HPE Smart Storage
+
+Administrator (HPE SSA)
+
+CLI for Linux 64-bit
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 3.40.3.0
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | ssacli-3.40-3.0.x86_64.rpm
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for SUSE LINUX Enterprise Server 12 (64-bit)
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | smartpqi-kmp-default-1.2.4-065.sles12sp3.x86_64.rpm
+
+
+smartpqi-kmp-default-1.2.4-065.sles12sp4
+
+.x86_64.rpm
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for SUSE LINUX Enterprise Server 15 (64-bit)
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | smartpqi-kmp-default-1.2.4-065.sles15sp0
+
+.x86_64.rpm
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for Red Hat Enterprise Linux 7 (64-bit)
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | kmodsmartpqi-1.2.4-065.rhel7u5.
+
+x86_64.rpm
+
+
+kmod-smartpqi-1.2.4-065.rhel7u6.x86_64.rpm
+|-
+|}
+
+'''Table 2: HPE 9361 ‐ 4i RAID Controller'''
+
+
+{| style="border-spacing:0;width:6.5625in;"
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Type'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Name'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Version'''
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''rpm name'''
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Utility
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID Storage Administrator StorCLI for Linux 64-bit
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.25.12
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | storcli-1.25.12-1. noarch.rpm
+
+
+
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver for 64-bit SUSE LINUX Enterprise Server 12
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | lsi-megaraid_saskmpdefault-07.706.05.00-14.sles12sp3.x8
+
+6_64.rpm
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver for 64-bit SUSE LINUX Enterprise Server 15
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | lsi-megaraid_saskmpdefault-07.706.05. 00-14.sles15sp0.x8
+
+6_64.rpm
+|-
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex Smart Array 9361-4i controller Driver for 64-bit Red Hat Enterprise Linux 7
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
+| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | kmodmegaraid_sas-07.70 6.05.00-14.rhel7u6
+
+.x86_64.rpm
+|-
+|}
+
+==== RAID Configuration ====
+
+For more information about in-band RAID functionality supported by the sdflex-redfish hardware type, see "https://docs.openstack.org/ironic/rocky/admin/raid.html#raid".<br />
+
+Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
+
+* Create RAID (ssacli based): 
+1. Create a json file set-raidconfig.json with the following contents
+   {
+   "logical_disks": [
+                     {
+                      "size_gb": 100,
+                      "raid_level": "1",
+                       "controller": "MSCC SmartRAID 3154-8e in Slot 2085",
+                       "physical_disks": ["CN1:1:2", "CN1:1:3"]
+                      }
+                     ]
+   }
+2. Create a json file create-raid.json with following contents
+   [{
+    "interface": "raid",
+    "step": "create_configuration"
+   }]
+3. Set target-raid-config to the node
+ openstack baremetal node set --target-raid-config set-raidconfig.json <node UUID>
+4. Perform clean step for raid creation using the command
+ openstack baremetal node clean --clean-steps ./create-raid.json
+
+* Delete RAID (ssacli based):
+1. Create a json file delete-raid.json with following contents
+   [{
+    "interface": "raid",
+    "step": "delete_configuration"
+   }]
+2. Set raid-interface to the node
+ openstack baremetal node set --raid-interface agent <node UUID>
+3. Perform clean step for raid deletion using the command
+ openstack baremetal node clean --clean-steps ./delete-raid.json
+
+Here is an example to perform clean steps for RAID creation and RAID deletion with '''''storcli''''' based RAID controllers when the Openstack Ironic node is in manage state.
+
+* Create RAID (storcli based): 
+1. Create a json file set-raidconfig.json with the following contents
+   {
+   "logical_disks": [
+                     {
+                      "size_gb": 100,
+                      "raid_level": "1",
+                      "disk_type": “ssd”,
+                      "interface_type": "sata",
+                       "controller": 0,
+                       "physical_disks": ["252:0", "252:1"]
+                      }
+                     ]
+   }
+2. Create a json file create-raid.json with following contents
+   [{
+    "interface": "raid",
+    "step": "create_configuration"
+   }]
+3. Set target-raid-config to the node
+ openstack baremetal node set --target-raid-config set-raidconfig.json <node UUID>
+4. Perform clean step for raid creation using the command
+ openstack baremetal node clean --clean-steps ./create-raid.json
+
+* Delete RAID (storcli based):
+1. Create a json file delete-raid.json with following contents
+   [{
+    "interface": "raid",
+    "step": "delete_configuration"
+   }]
+2. Set raid-interface to the node
+ openstack baremetal node set --raid-interface agent <node UUID>
+3. Perform clean step for raid deletion using the command
+ openstack baremetal node clean --clean-steps ./delete-raid.json
+
+'''NOTE: '''<br>
+* If the Superdome Flex system has both ''ssacli'' based controllers and ''storcli'' based controllers, need to specify the controller id in the target raid configuration. In case controller id is not specified, it picks ''ssacli'' based controller by default for the raid creation.
+* In Superdome Flex, each chassis can have maximum of 4 disks, hence ''storcli'' based controllers support RAID levels that need less than or equal to 4 disks however ''ssacli'' based controller connected to JBOD support all the RAID levels.
+* Currently with storcli based controllers, OpenStack ironic does not take number of disks as a user input, it derives the number disks required and proceeds with RAID creation.
+
+==== DISK Erase ====
+
+The ''sdflex-redfish'' hardware type supports the in-band clean step ''erase_devices''. It erases all the disks, including the disks visible to OS and the raw disks visible to the respective Storage controller utility ( ''ssacli'' for HPE 3154 ‐ 8e, 3162-8i /e controllers and ''storcli'' for HPE 9361 ‐ 4i controllers).
+
+The disk erasure via ''shred'' is used to erase disks visible to the OS and its implementation is available in Ironic Python Agent. To erase disks connected to the Storage Controller, the respective Storage controller utility is used. Storage controller utilities support various erase methods. For more information on supported erase methods, see the respective controller utility documentation.
+
+This clean step ''erase_devices'' is supported when the agent ramdisk contains the'''sdflexutils ''' library. This clean step is performed as part of automated cleaning and it is disabled by default. See [https://docs.openstack.org/ironic/rocky/admin/cleaning.html#inbandvsoutofbandcleaning 
+In-band vs out-of-band] for more information on enabling/disabling a clean step.
+
+Clean step ''erase_devices'' can also be performed manually when the node is in ''manageable'' state and here is an example.
+ openstack baremetal node clean <node UUID> --clean-steps --clean-steps '[{"interface": "deploy", "step": "erase_devices"}]'
+
+
+
+
+
+
