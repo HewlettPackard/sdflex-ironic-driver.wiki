@@ -73,11 +73,11 @@ For example:
  openstack baremetal port set <Ironic port> --extra vif_port_id=<Neutron port>
 
 For example:
- openstack baremetal port set f8efa703-94de-4e9b-b26d-cc108967b26d --extra vif_port_id= 7efd9df0-65a3-458c-9d5e-d9302c40a0bd
+ openstack baremetal port set f8efa703-94de-4e9b-b26d-cc108967b26d --extra vif_port_id=7efd9df0-65a3-458c-9d5e-d9302c40a0bd
 
 6. Set the boot_mode and boot_interface:
  openstack baremetal node set <Node UUID> --property capabilities='boot_mode:uefi'
- openstack baremetal node set <Node UUID> --property boot_interface=sdflex-redfish
+ openstack baremetal node set <Node UUID> --boot-interface sdflex-redfish
 
 7. Set the boot_option and secure_boot:
 <div style="margin-left:0.9882in;margin-right:0in;">For netboot with secure boot enabled:</div>
@@ -247,10 +247,11 @@ For example:
 
 
 
-2. Run the utility sdflex-firmware-udpate.py with following parameters using the python version 2.7 or above:
+2. Run the utility sdflex-firmware-udpate.py with following parameters using the python version 2.7. This command updates the complex firmware and nPar firmware in online and offline modes. For more details on firmware update feature of the Superdome Flex server, refer to ''HPE Superdome Flex Server Administration Guide''.
 
- python sdflex-firmware-udpate.py rmc_ip=<RMC IP Address> username=<administrater user name> password=<administrator password> url=<firmware bundle url>
-This command updates the complex firmware and nPar firmware in online and offline modes. For more details on firmware update feature of the Superdome Flex server, refer to ''HPE Superdome Flex Server Administration Guide''.
+ python sdflex-firmware-udpate.py <RMC IP Address> <administrator user name> <administrator password> <firmware bundle url>
+The following parameter are optional and the default value for these parameters is False<br />
+ --reinstall <True/False> and --exclude_npar_fw <True/False>
 
 
 == <span style="color:#000000;">RAID Configuration and Disk Erase</span> ==
