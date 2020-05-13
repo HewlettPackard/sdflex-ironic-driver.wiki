@@ -138,21 +138,31 @@ The OS boots up in secure boot mode.
 == Provisioning OS with Directed LAN boot configured ==
 
 1. Complete steps 1 through 9 of one of the following tasks:
-* '''Provisioning OS with secure boot enabled '''
 * '''Installing an OS with Netboot as a boot option '''(refer to document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’])
+* '''Provisioning OS with secure boot enabled '''
 
-2. Set directed_lanboot in driver_info of the ironic node.
+2. Set directed lanboot in driver_info of the ironic node.
+For sdflex-ironic-driver version 1.0.0, use the following command
  openstack baremetal node set <node-uuid> --driver_info directed_lanboot=True 
+For sdflex-ironic-driver version 1.1.0 onwards, use the following command
+ openstack baremetal node set <node-uuid> --driver_info enable_directed_lanboot=True 
 
 3. Set directed_lan_data in the driver_info of the ironic node.
+For sdflex-ironic-driver version 1.0.0, use the following command
  openstack baremetal node set <node-uuid> --driver_info directed_lanboot_data='{"UrlBootFile": "<tftp bootfile url>"}'
-
-For example:
+For sdflex-ironic-driver version 1.1.0 onwards, use the following command
+ openstack baremetal node set <node-uuid> --driver_info boot_file_path='{"UrlBootFile": "<tftp bootfile url>"}'
+Example for sdflex-ironic-driver version 1.0.0:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lanboot=True
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info 
  directed_lan_data='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
+Example for sdflex-ironic-driver version 1.1.0 onwards:
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info enable_directed_lanboot=True
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info 
+ boot_file_path='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
 
-4. Continue with the remaining steps (steps 13 to 15) of the provision task. OS boots up with Directed LAN boot configured.
+4. Continue with the remaining steps (steps 10 to 15) of the provision task. 
+OS boots up with Directed LAN boot configured.
 
 
 == Managing BIOS configuration ==
