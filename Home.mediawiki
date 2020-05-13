@@ -154,12 +154,10 @@ For sdflex-ironic-driver version 1.1.0 onwards, use the following command
  openstack baremetal node set <node-uuid> --driver_info boot_file_path='{"UrlBootFile": "<tftp bootfile url>"}'
 Example for sdflex-ironic-driver version 1.0.0:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lanboot=True
- openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info 
- directed_lan_data='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lan_data='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
 Example for sdflex-ironic-driver version 1.1.0 onwards:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info enable_directed_lanboot=True
- openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info 
- boot_file_path='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info boot_file_path='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
 
 4. Continue with the remaining steps (steps 10 to 15) of the provision task. 
 OS boots up with Directed LAN boot configured.
