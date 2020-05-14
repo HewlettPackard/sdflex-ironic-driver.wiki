@@ -1,20 +1,24 @@
 '''Welcome to the sdflex-ironic-driver and sflexutils wiki!'''
 
+'''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type.
 
-Beginning with Superdome Flex firmware bundle 3.10.164, OpenStack Ironic (Rocky release) with the Ironic hardware type '''sdflex-redfish''' (provided by sdflex-ironic-driver version 1.0.0) and '''sdflexutils''' library (version 1.0.0) using RMC management Redfish features enable the following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type .
+'''sdflex-ironic-driver version 1.1.0 with Superdome Flex Server Firmrware Bundle version 3.25.43 onwards'''
+* UEFI HTTP boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified HTTP boot file url only.
+* Support for OpenStack Ironic '''Train''' release
 
+'''sdflex-ironic-driver version 1.0.0 with Superdome Flex Server Firmrware Bundle version starting from 3.10.164'''
 * Secure boot - enables configuring Secure Boot on the node, OS provisioning, and boot OS in secure boot mode.
 * Directed LAN boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified TFTP boot file url only.
 * BIOS settings - provides mechanism to set the specified values for the BIOS parameters.
 * Firmware update - provides a utility to update the complex firmware and nPar firmware.
 * RAID configuration - provides an in-band RAID configuration functionality for both create and delete logical volumes.
 * Hardware disk erase - provides an in-band disk erase functionality with the specified pattern using the respective storage controller utility.
-
+* Support for OpenStack Ironic '''Rocky''' release
 
 
 == Prerequisites ==
 
-* Install and configure Openstack Ironic Rocky release. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure
+* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure. '''sdflex-ironic-driver''' version 1.1.0 works with OpenStack Ironic '''Train''' release and '''sdflex-ironic-driver''' version 1.0.0 works with OpenStack Ironic '''Rocky''' release.
 
 
 
@@ -25,11 +29,11 @@ Beginning with Superdome Flex firmware bundle 3.10.164, OpenStack Ironic (Rocky 
 2. Install sdflex-ironic-driver PyPI module:
  pip install sdflex-ironic-driver
 
-'''NOTE: '''sdflexutils library is required to be installed prior to installing sdflex-ironic-driver.
+'''NOTE: '''
+* In case of sdflex-ironic-driver version 1.0.0, need to install sdflexutils version 1.0.1 prior to installing sdflex-ironic-driver. Starting from sdflex-ironic-driver version 1.1.0, the required sdflexutils library is automatically installed and no need to install it separately.
 
 
-
-== Enabling Openstack Ironic with sdflex-redfish hardware type ==
+== Enabling Openstack Ironic with '''sdflex-redfish''' hardware type ==
 
 1. Add the following to the existing ironic.conf configuration.
  [DEFAULT]
@@ -160,7 +164,7 @@ Example for sdflex-ironic-driver version 1.1.0 onwards:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info boot_file_path='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
 
 4. Continue with the remaining steps (steps 10 to 15) of the provision task. 
-OS boots up with Directed LAN boot configured.
+Once the provisioning is complete, OS boots up with Directed LAN boot configured.
 
 
 == Managing BIOS configuration ==
@@ -255,7 +259,7 @@ For example:
 
 
 
-2. Run the utility sdflex-firmware-udpate.py with following parameters using the python version 2.7. This command updates the complex firmware and nPar firmware in online and offline modes. For more details on firmware update feature of the Superdome Flex server, refer to ''HPE Superdome Flex Server Administration Guide''.
+2. Run the utility sdflex-firmware-udpate.py with following parameters using the python version 3. This command updates the complex firmware and nPar firmware in online and offline modes. For more details on firmware update feature of the Superdome Flex server, refer to ''HPE Superdome Flex Server Administration Guide''. Please make sure that the sdflexutils version is 1.0.1 or later for this feature to work.
 
  python sdflex-firmware-udpate.py <RMC IP Address> <administrator user name> <administrator password> <firmware bundle url>
 The following parameter are optional and the default value for these parameters is False<br />
@@ -469,6 +473,39 @@ In-band vs out-of-band] for more information on enabling/disabling a clean step.
 Clean step ''erase_devices'' can also be performed manually when the node is in ''manageable'' state and here is an example.
  openstack baremetal node clean <node UUID> --clean-steps --clean-steps '[{"interface": "deploy", "step": "erase_devices"}]'
 
+
+== Provisioning OS with UEFI HTTP boot configured ==
+
+1. Pre-requisites:
+* A webserver running with default port 80.<br />
+* Superdome Flex server firmware bundle version 3.25.46 or above.<br />
+2. Add webserver address and location in ironic.conf
+ [deploy]
+ http_root = <HTTP root path>
+ http_url = <HTTP server URL>
+3. Copy UEFI HTTP bootable bootloader to http root directory<br />
+4. Create grub directory inside <HTTP root path> and add grub.cfg inside it with the following content
+ set default=master
+ set timeout=5
+ set hidden_timeout_quiet=false
+ menuentry "master"  {
+ configfile /$net_default_mac.conf
+ }
+5. Complete steps 1 through 9 of one of the following OS provision tasks:
+* Installing an OS with Netboot as a boot option (refer to ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’]) 
+* Provisioning OS with secure boot enabled (Follow these steps only if secureboot boot to be configured along with UEFI HTTP BOOT)
+6. Enable UEFI HTTP Boot
+ openstack baremetal node set <Node UUID> --driver-info enable_uefi_httpboot=True
+7. Set Boot file path
+ openstack baremetal node set <Node UUID> --driver-info boot_file_path='{"UrlBootFile":"http://<http root server>/<bootloader> "}'
+For example:
+ openstack baremetal node set <Node UUID> --driver-info boot_file_path='{"UrlBootFile":"http://1.2.3.4/grubnetx64-2.02-Ubuntu.efi"}'
+8. Download ‘[https://github.com/HewlettPackard/sdflex-ironic-driver/blob/master/sdflex_ironic_driver/uefi_http_boot_config.template uefi_http_boot_config.template’]<br />
+9. Set uefi_http_boot_config.template as pxe_template
+ openstack baremetal node set --driver-info pxe_template=<template-path> <Node UUID>
+For example:
+ openstack baremetal node set --driver-info pxe_template='/home/ubuntu/uefi_http_boot_config.template'  138ded88-6d10-4d05-8a97-0e2875d7377e
+10. Continue with the remaining steps (steps 10 to 15) of the provision task. Once the provisioning is complete, OS boots up with UEFI HTTP Boot configured.
 
 
 
