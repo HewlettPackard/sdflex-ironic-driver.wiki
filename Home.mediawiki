@@ -50,7 +50,7 @@
 
 1. Register the OpenStack Ironic node:
 
- openstack baremetal node create --driver sdflex-redfish --driver-info redfish_address=https://<RMC IP> --driver-info redfish_system_id=/ redfish/v1/Systems/<Partition ID> --driver-info redfish_username=<admin user> --driver-info redfish_password=<admin password>
+ openstack baremetal node create --driver sdflex-redfish --driver-info redfish_address=https://<RMC IP> --driver-info redfish_system_id=/redfish/v1/Systems/<Partition ID> --driver-info redfish_username=<admin user> --driver-info redfish_password=<admin password>
 
 '''NOTE: ''' Both IPv4 and IPv6 are supported for RMC IP.<br>
 
@@ -58,7 +58,7 @@ To see the node is registered, use the following command
  openstack baremetal node list
 
 2. Set redfish_verify_ca to '''False''':
- openstack baremetal set <Node UUID> --driver-info redfish_verify_ca="False"
+ openstack baremetal node set <Node UUID> --driver-info redfish_verify_ca="False"
 
 
 3. Create the OpenStack Ironic port:
@@ -95,7 +95,7 @@ For localboot with secure boot enabled:
  openstack baremetal node set <Node UUID> --property cpus=<No. of CPUs> --property memory_mb=<Memory size> --property local_gb=<local storage size> --property cpu_arch=<cpu architecture>
 
 For example:
- openstack baremetal node set e482148c-20c9-4362-bbbf-22247b227f9d --property cpus=4 --property memory_mb=2048 –property local_gb=20 --property cpu_arch=x86_64
+ openstack baremetal node set e482148c-20c9-4362-bbbf-22247b227f9d --property cpus=4 --property memory_mb=2048 -–property local_gb=20 --property cpu_arch=x86_64
 
 '''NOTE: '''Ironic Inspector can be configured to automatically fetch hardware details and populate in Ironic node properties. For example:
  openstack baremetal node inspect <Node UUID>
@@ -104,7 +104,7 @@ For example:
  openstack baremetal node set <Node UUID> --driver-info deploy_ramdisk=<Glance ID of deploy ramdisk> --driver-info deploy_kernel=<Glance ID of deploy kernel>
 
 For example:
- openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driverinfo deploy_ramdisk=b28e2d32-806e-46ad-8c1b-1f5e1b764bad --driver-info deploy_kernel=a9a82fc6-85e7-4b23-b54c-fcb022ef5c9a
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver-info deploy_ramdisk=b28e2d32-806e-46ad-8c1b-1f5e1b764bad --driver-info deploy_kernel=a9a82fc6-85e7-4b23-b54c-fcb022ef5c9a
 
 
 10. Set the user OS image details:
