@@ -178,9 +178,9 @@ Sample names and value keys are as follows:
  "UrlBootFile": "tftp://1.2.3.4/tftp/bootx.efi",
  "UrlBootFile2": "tftp://1.2.3.5/tftp/bootx.efi"
 
-'''Procedure'''
-1. Create the ironic node and change the provision-state to manage.
-2. Apply BIOS setting:
+'''Procedure'''<br />
+1. Create the ironic node and change the provision-state to manage.<br />
+2. Apply BIOS setting:<br />
 Using JSON string:
 
  openstack baremetal node clean <node> --clean-steps ‘[{“interface”: “bios”, “step”: “apply_configuration”, “args” :{ “settings”: [{“name”: “name”, “value”:“value”},{“name”: “name”, “value”: “value”}]}}]’
@@ -207,20 +207,6 @@ For example:
 For example:
  openstack baremetal node bios setting show 138ded88-6d10-4d05-8a97-0e2875d7377e BootSlots
 
-'''NOTE: '''If -f json is added as suffix to above commands, it returns BIOS settings in json format.
-
-
-== Retrieving BIOS settings ==
-
-1. Retrieve the BIOS configuration:
- openstack baremetal node bios setting list <node-uuid>
-For example:
- openstack baremetal node bios setting list 138ded88-6d10-4d05-8a97-0e2875d7377e
-
-2. To get a specified BIOS setting:
- openstack baremetal node bios setting show <node-uuid> <setting-name>
-For example:
- openstack baremetal node bios setting show 138ded88-6d10-4d05-8a97-0e2875d7377e BootSlots
 '''NOTE: '''If -f json is added as suffix to above commands, it returns BIOS settings in json format.
 
 
