@@ -2,6 +2,12 @@
 
 '''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type.
 
+'''sdflex-ironic-driver version 1.2.0 with Superdome Flex 280 Server Firmrware Bundle version 1.0.152 onwards'''
+* Virtual Media based OS provisioning: an alternate to regular LAN boot, it is a PXE less OS provisioning.
+* IO Firmware update using SUM: provides mechanism to update the IO firmware using SUM
+* Boot from pre-provisioned Fiber Channel volume (SAN boot)
+* Support for OpenStack Ironic '''Ussuri''' release
+
 '''sdflex-ironic-driver version 1.1.0 with Superdome Flex Server Firmrware Bundle version 3.25.43 onwards'''
 * UEFI HTTP boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified HTTP boot file url only.
 * Support for OpenStack Ironic '''Train''' release
@@ -18,7 +24,7 @@
 
 == Prerequisites ==
 
-* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure. '''sdflex-ironic-driver''' version 1.1.0 works with OpenStack Ironic '''Train''' release and '''sdflex-ironic-driver''' version 1.0.0 works with OpenStack Ironic '''Rocky''' release.
+* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure. '''sdflex-ironic-driver''' version 1.2.0 works with OpenStack Ironic '''Ussuri''' release, '''sdflex-ironic-driver''' version 1.1.0 works with OpenStack Ironic '''Train''' release and '''sdflex-ironic-driver''' version 1.0.0 works with OpenStack Ironic '''Rocky''' release.
 
 
 
