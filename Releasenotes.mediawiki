@@ -1,7 +1,14 @@
 == sdflex-ironic-driver Releasenotes ==
 
-=== Version 1.1.0 ===
+=== Version 1.2.0 ===
 New Features / Enhancements:
+* Support for Superdome Flex 280 server
+* Virtual Media based OS provisioning: an alternate to regular LAN boot, it is a PXE less OS provisioning
+* IO Firmware update using SUM: provides mechanism to update the IO firmware using HPE Smart Update Manager
+* Boot from pre-provisioned Fiber Channel volume (SAN boot)
+* OpenStack Ironic '''Ussuri''' release support
+
+=== Version 1.1.0 ===
 * OS provisioning with UEFI HTTP boot configured
 * OpenStack Ironic '''Train''' release support
 For sdflexutils Releasenotes, see ‘[https://github.com/HewlettPackard/sdflexutils/wiki/Releasenotes sdflexutils Releasenotes’] 
