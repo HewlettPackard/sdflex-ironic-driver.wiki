@@ -1,12 +1,18 @@
 '''Welcome to the sdflex-ironic-driver and sflexutils wiki!'''
 
-'''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type.
+'''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex 280 and HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following value add features in addition to the features of Ironic '''redfish''' hardware type.
 
-'''sdflex-ironic-driver version 1.1.0 with Superdome Flex Server Firmrware Bundle version 3.25.43 onwards'''
+'''sdflex-ironic-driver version 1.2.0 with Superdome Flex 280 Server Firmware Bundle version 1.0.152 onwards'''
+* Virtual Media based OS provisioning: an alternate to regular LAN boot, it is a PXE less OS provisioning using Virtual Media.
+* IO Firmware update using SUM: provides mechanism to update the IO firmware using HPE Smart Update Manager
+* Boot from pre-provisioned Fiber Channel volume (SAN boot)
+* Support for OpenStack Ironic '''Ussuri''' release
+
+'''sdflex-ironic-driver version 1.1.0 with Superdome Flex Server Firmware Bundle version 3.25.43 onwards'''
 * UEFI HTTP boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified HTTP boot file url only.
 * Support for OpenStack Ironic '''Train''' release
 
-'''sdflex-ironic-driver version 1.0.0 with Superdome Flex Server Firmrware Bundle version starting from 3.10.164'''
+'''sdflex-ironic-driver version 1.0.0 with Superdome Flex Server Firmware Bundle version starting from 3.10.164'''
 * Secure boot - enables configuring Secure Boot on the node, OS provisioning, and boot OS in secure boot mode.
 * Directed LAN boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified TFTP boot file url only.
 * BIOS settings - provides mechanism to set the specified values for the BIOS parameters.
@@ -18,7 +24,7 @@
 
 == Prerequisites ==
 
-* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] and the section ‘Installing and configuring Openstack Ironic’ for procedure. '''sdflex-ironic-driver''' version 1.1.0 works with OpenStack Ironic '''Train''' release and '''sdflex-ironic-driver''' version 1.0.0 works with OpenStack Ironic '''Rocky''' release.
+* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure. '''sdflex-ironic-driver''' version 1.2.0 works with OpenStack Ironic '''Ussuri''' release, '''sdflex-ironic-driver''' version 1.1.0 works with OpenStack Ironic '''Train''' release and '''sdflex-ironic-driver''' version 1.0.0 works with OpenStack Ironic '''Rocky''' release.
 
 
 
@@ -31,6 +37,7 @@
 
 '''NOTE: '''
 * In case of sdflex-ironic-driver version 1.0.0, need to install sdflexutils version 1.0.1 prior to installing sdflex-ironic-driver. Starting from sdflex-ironic-driver version 1.1.0, the required sdflexutils library is automatically installed and no need to install it separately.
+* Install sdflex-ironic-driver version 1.1.0 in case of Superdome Flex Servers as sdflex-ironic-driver version 1.2.0 is supported only for Superdome Flex 280 servers.
 
 
 == Enabling Openstack Ironic with '''sdflex-redfish''' hardware type ==
@@ -46,15 +53,95 @@
 3. Run the following command to ensure sdflex-redfish is listed.
  openstack baremetal driver list
 
+== <span style="color:#000000;">Installing the Operating System using OpenStack Ironic</span> ==
+This procedure applies to all supported versions of RHEL, SLES, Oracle Linux, Oracle Virtual Server, Windows 2019 and Windows 2016 operating systems.<br />
+1. Enrol the ironic node using the following command.
+ openstack baremetal node create --driver sdflex-redfish --driver-info redfish_address=<https://RMC-IP> --driver-info redfish_system_id=/redfish/v1/Systems/<PARTITION-ID> --driver-info redfish_username=<ADMIN-USER--driver-info> redfish_password=<PASSWORD>
+
+2. Obtain the node UUID using the following command.
+ openstack baremetal node list
+
+3. Set redfish_verify_ca to False using the following command.
+ openstack baremetal set <NODE-UUID> --driver-info redfish_verify_ca="False"
+
+4. Create the Ironic port.
+ openstack baremetal port create --node <NODE-UUID> <MAC-ADDRESS-CHASSISMAC>
+NOTE: Provide the address for the chassis NIC that is connected to the network.
+
+For example: 
+ openstack baremetal port create --node e15d658a-8dcb-42a1-b1d4-dcad8be5188c 08:00:69:11:22:33
+
+5. Create a network port.
+ openstack port create --mac-address <MAC-ADDRESS-CHASSISMAC> --network <NETWORK> <PORT NAME>
+NOTE: Provide the address for the chassis NIC that is not connected to the network.
+
+For example:
+ openstack port create --mac-address 08:00:69:11:22:33 --network ironic VIFport
+
+6. Associate the neutron port (VIFport) to the Ironic port.
+ openstack baremetal port set <IRONIC-PORT> --extra vif_port_id=NEUTRON-PORT
+For example: 
+ openstack baremetal port set 9415296c-a25e-4d18-8f88-0d9f4d0eab34 --extra vif_port_id=734efc0c-bad2-4fa6-b1c0-644d1b63a501
+
+7. Set the boot_mode to uefi.
+ openstack baremetal node set <NODE-UUID> --property capabilities='boot_mode:uefi'
+
+8. Set the boot_option.
+
+For netboot:
+ openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"netboot"}'
+
+For local boot:
+ openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"local"}' 
+
+9. Set the hardware details to Ironic node properties.
+ openstack baremetal node set <NODE-UUID> --property cpus=<NUMBER-CPUs> --property memory_mb=<MEMORY-SIZE> --property local_gb=<LOCAL-STORAGE-SIZE> --property cpu_arch=<CPU-ARCHITECTURE>
+
+For example: 
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e--property cpus=4 --property memory_mb=761408 --property local_gb=20 --property cpu_arch=x86_64
+
+NOTE: Ironic Inspector can be configured to automatically fetch hardware details and populate in Ironic nodeproperties. If the ironic inspector is configured, the following command can be used. 
+ openstack baremetal node inspect <NODE-UUID>
+
+10. Set the Glance IDs of deploy images (Ramdisk and kernel).
+ openstack baremetal node set <NODE-UUID> --driver-info deploy_ramdisk=<RAMDISK-GLANCE-ID> --driver-info deploy_kernel=<KERNEL-GLANCE-ID>
+
+For example:
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver-info deploy_ramdisk=b28e2d32-806e-46ad-8c1b-1f5e1b764bad --driver-info deploy_kernel=a9a82fc6-85e7-4b23-b54c-fcb022ef5c9a
+
+11. Set the user OS image details. Set the image_source value with the respective OS image glance ID in the instance_info of the node.
+ openstack baremetal node set <NODE-UUID> --instance-info image_source=<GLANCE-ID-USER-OS-IMAGE> --instance-info root_gb=SIZE
+
+For example: 
+ openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --instance-info image_source=93d99e9d-80ec-4612-81b7-a53224c5584d --instance-info root_gb=25
+
+12. Perform node validate.
+ openstack baremetal node validate <NODE-UUID>
+
+13. Move the ironic node provision state to manage.
+ openstack baremetal node manage <NODE-UUID>
+
+14. Move ironic node provision state to provide.
+ openstack baremetal node provide <NODE-UUID>
+
+NOTE: If automated_clean is set to true in /etc/ironic/ironic.conf, an automated clean will be performed.
+
+15. Provision OS.
+ openstack baremetal node deploy <NODE-UUID>
+Once the OS provisioning is complete, it moves the ironic node provision state to active and initiates the OS boot.
+
+NOTE: Post OS install tasks will be performed when configdrive is configured.
+
+
 == <span style="color:#000000;">Provisioning OS with secure boot enabled</span> ==
 
-1. Register the OpenStack Ironic node:
+1. Enrol the OpenStack Ironic node:
 
  openstack baremetal node create --driver sdflex-redfish --driver-info redfish_address=https://<RMC IP> --driver-info redfish_system_id=/redfish/v1/Systems/<Partition ID> --driver-info redfish_username=<admin user> --driver-info redfish_password=<admin password>
 
 '''NOTE: ''' Both IPv4 and IPv6 are supported for RMC IP.<br>
 
-To see the node is registered, use the following command
+To see the node is enrolled, use the following command
  openstack baremetal node list
 
 2. Set redfish_verify_ca to '''False''':
@@ -142,8 +229,8 @@ The OS boots up in secure boot mode.
 == Provisioning OS with Directed LAN boot configured ==
 
 1. Complete steps 1 through 9 of one of the following tasks:
-* '''Installing an OS with Netboot as a boot option '''(refer to document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’])
-* '''Provisioning OS with secure boot enabled '''
+* [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] with netboot option <br />
+* [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Provisioning-OS-with-secure-boot-enabled Provisioning OS with secure boot enabled] <br />
 
 2. Set directed lanboot in driver_info of the ironic node.
 For sdflex-ironic-driver version 1.0.0, use the following command
@@ -252,13 +339,15 @@ The following parameter are optional and the default value for these parameters 
  --reinstall <True/False> and --exclude_npar_fw <True/False>
 
 
-== <span style="color:#000000;">RAID Configuration and Disk Erase</span> ==
+== <span style="color:#000000;">Adding components to the Service OS ramdisk</span> ==
 
-The in-band clean step features RAID configuration and Disk erase require the following utilities and drivers to be present in the Deploy ramdisk (agent ramdisk). Make sure that these components are installed in the deploy ramdisk image.
+The in-band clean step features like RAID configuration, Disk erase, SUM based firmware update require the following utilities and drivers to be present in the Service OS ramdisk (Deploy ramdisk). Make sure that these components are installed in the Service OS ramdisk image.
 * sdflexutils library
-* The respective RAID controller utilities and drivers from the Superdome Flex CustomISO for IO<br />
+* The respective RAID controller utilities and drivers from the HPE Superdome Flex I/O Service Pack(for RAID and Disk Erase)<br />
+* The respective drivers and utilities for the respective IO cards. 
+Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail?swItemId=MTX_587365fc728541b9aae6605b94#tab-history HPE Superdome Flex Server I/O Service Pack] ISO <br/>
 
-Here is an example of installing these components in to the deploy ramdisk
+'''Sample steps of installing these components in to the Service OS ramdisk''':
 # Open the deploy ramdisk <br />
 ##Copy the deploy ramdisk to current directory
 ##create a mount directory and unpack the deploy ramdisk in to mount directory<pre>
@@ -267,7 +356,13 @@ Here is an example of installing these components in to the deploy ramdisk
  sudo gunzip < <original_ramdisk_name> | sudo cpio -i --make-directories</pre>
 # Copy and Install the required components <br />
 ## Download sdflexutils pypi module
-## Copy respective driver and the utility rpms based on the deploy ramdisk OS as per table1 and table2 below from the HPE Superdome Flex Server I/O Service Pack ISO available at "http://www.hpe.com/support/superdome-flexsoftware" and labeled “Software—CD”.
+## Copy respective driver and the utility rpms based on the deploy ramdisk OS from the [https://support.hpe.com/hpsc/swd/public/detail?swItemId=MTX_587365fc728541b9aae6605b94#tab-history HPE Superdome Flex Server I/O Service Pack] and labeled “Software—CD”. Please add following:
+### For "HPE 3154 ‐ 8e, 3162-8i /e RAID Controller":
+#### Linux HPE Smart Storage Administrator (HPE SSA) CLI for Linux 64-bit
+#### HPE Superdome Flex SmartRAID 3100 (64-bit) Driver
+### For "HPE 9361 ‐ 4i RAID Controller":
+#### HPE Superdome Flex MegaRAID Storage Administrator StorCLI for Linux 64-bit
+#### HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver
 ## Perform chroot, install sdflexutils, required rpms and then exit<pre>
  sudo chroot .</pre><pre>
  pip install sdflexutils</pre><pre>
@@ -277,102 +372,15 @@ Here is an example of installing these components in to the deploy ramdisk
 # Re-pack the deploy ramdisk. The following command will generate the new deploy ramdisk with given name<pre>
  sudo find . | sudo cpio --quiet -H newc -o | sudo gzip -9 -n > ../<new_ramdisk_name></pre>
 
-'''Table 1: HPE 3154 ‐ 8e, 3162-8i /e RAID Controller'''
 
 
-{| style="border-spacing:0;width:6.5625in;"
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Type'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Name'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Version'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''rpm name'''
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Utility
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Linux HPE Smart Storage
-
-Administrator (HPE SSA)
-
-CLI for Linux 64-bit
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 3.40.3.0
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | ssacli-3.40-3.0.x86_64.rpm
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for SUSE LINUX Enterprise Server 12 (64-bit)
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | smartpqi-kmp-default-1.2.4-065.sles12sp3.x86_64.rpm
-
-
-smartpqi-kmp-default-1.2.4-065.sles12sp4
-
-.x86_64.rpm
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for SUSE LINUX Enterprise Server 15 (64-bit)
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | smartpqi-kmp-default-1.2.4-065.sles15sp0
-
-.x86_64.rpm
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex SmartRAID 3100 (64-bit) Driver for Red Hat Enterprise Linux 7 (64-bit)
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.2.4-065
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | kmodsmartpqi-1.2.4-065.rhel7u5.
-
-x86_64.rpm
-
-
-kmod-smartpqi-1.2.4-065.rhel7u6.x86_64.rpm
-|-
-|}
-
-'''Table 2: HPE 9361 ‐ 4i RAID Controller'''
-
-
-{| style="border-spacing:0;width:6.5625in;"
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Type'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Name'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''Version'''
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | '''rpm name'''
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Utility
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID Storage Administrator StorCLI for Linux 64-bit
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 1.25.12
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | storcli-1.25.12-1. noarch.rpm
-
-
-
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver for 64-bit SUSE LINUX Enterprise Server 12
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | lsi-megaraid_saskmpdefault-07.706.05.00-14.sles12sp3.x8
-
-6_64.rpm
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver for 64-bit SUSE LINUX Enterprise Server 15
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | lsi-megaraid_saskmpdefault-07.706.05. 00-14.sles15sp0.x8
-
-6_64.rpm
-|-
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | Drivers
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | HPE Superdome Flex Smart Array 9361-4i controller Driver for 64-bit Red Hat Enterprise Linux 7
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | 07.706.05.00-14
-| style="border:0.5pt solid #000000;padding-top:0in;padding-bottom:0in;padding-left:0.075in;padding-right:0.075in;" | kmodmegaraid_sas-07.70 6.05.00-14.rhel7u6
-
-.x86_64.rpm
-|-
-|}
-
-==== RAID Configuration ====
+== RAID Configuration ==
 
 For more information about in-band RAID functionality supported by the sdflex-redfish hardware type, see "https://docs.openstack.org/ironic/rocky/admin/raid.html#raid".<br />
 
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
-* Create RAID (ssacli based): 
+'''Create RAID (ssacli based): '''<br />
 1. Create a json file set-raidconfig.json with the following contents
    {
    "logical_disks": [
@@ -392,9 +400,9 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
 3. Set target-raid-config to the node
  openstack baremetal node set --target-raid-config set-raidconfig.json <node UUID>
 4. Perform clean step for raid creation using the command
- openstack baremetal node clean --clean-steps ./create-raid.json
+ openstack baremetal node clean <node> --clean-steps ./create-raid.json
 
-* Delete RAID (ssacli based):
+'''Delete RAID (ssacli based): '''<br />
 1. Create a json file delete-raid.json with following contents
    [{
     "interface": "raid",
@@ -403,11 +411,11 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
 2. Set raid-interface to the node
  openstack baremetal node set --raid-interface agent <node UUID>
 3. Perform clean step for raid deletion using the command
- openstack baremetal node clean --clean-steps ./delete-raid.json
+ openstack baremetal node clean <node> --clean-steps ./delete-raid.json
 
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''storcli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
-* Create RAID (storcli based): 
+'''Create RAID (storcli based): '''<br />
 1. Create a json file set-raidconfig.json with the following contents
    {
    "logical_disks": [
@@ -429,9 +437,9 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
 3. Set target-raid-config to the node
  openstack baremetal node set --target-raid-config set-raidconfig.json <node UUID>
 4. Perform clean step for raid creation using the command
- openstack baremetal node clean --clean-steps ./create-raid.json
+ openstack baremetal node clean <node> --clean-steps ./create-raid.json
 
-* Delete RAID (storcli based):
+'''Delete RAID (storcli based): '''<br />
 1. Create a json file delete-raid.json with following contents
    [{
     "interface": "raid",
@@ -440,14 +448,15 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
 2. Set raid-interface to the node
  openstack baremetal node set --raid-interface agent <node UUID>
 3. Perform clean step for raid deletion using the command
- openstack baremetal node clean --clean-steps ./delete-raid.json
+ openstack baremetal node clean <node> --clean-steps ./delete-raid.json
 
 '''NOTE: '''<br>
+* Only ssacli based RAID config and Disk Erase are applicable for Superdome Flex 280 servers. 
 * If the Superdome Flex system has both ''ssacli'' based controllers and ''storcli'' based controllers, need to specify the controller id in the target raid configuration. In case controller id is not specified, it picks ''ssacli'' based controller by default for the raid creation.
 * In Superdome Flex, each chassis can have maximum of 4 disks, hence ''storcli'' based controllers support RAID levels that need less than or equal to 4 disks however ''ssacli'' based controller connected to JBOD support all the RAID levels.
 * Currently with storcli based controllers, OpenStack ironic does not take number of disks as a user input, it derives the number disks required and proceeds with RAID creation.
 
-==== DISK Erase ====
+== DISK Erase ==
 
 The ''sdflex-redfish'' hardware type supports the in-band clean step ''erase_devices''. It erases all the disks, including the disks visible to OS and the raw disks visible to the respective Storage controller utility ( ''ssacli'' for HPE 3154 ‐ 8e, 3162-8i /e controllers and ''storcli'' for HPE 9361 ‐ 4i controllers).
 
@@ -494,6 +503,92 @@ For example:
 10. Continue with the remaining steps (steps 10 to 15) of the provision task. Once the provisioning is complete, OS boots up with UEFI HTTP Boot configured.
 
 
+== Provisioning OS using Virtual Media ==
 
+1. Pre-requisites:
+* Either NFS or CIFS share folder which is accessible from the OpenStack Ironic system with write permission.
+* Mount NFS or CIFS share folder on to OpenStack Ironic system.<br />
+* OpenStack Ironic setup with Ussuri release
+2. Configuration:
+* Add sdflex-redfish-vmedia as boot interface in ironic.conf and restart the ironic conductor service
+ [DEFAULT]
+ enabled_boot_interfaces = iscsi,direct,sdflex-redfish,sdflex-redfish-vmedia
+3. Create the Ironic node with sdflex-redfish-vmedia as a boot interface and complete steps of 1 through 9 [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]<br />
+4. Update driver-info with the remote image share details.<br />
+For NFS share:
+ openstack baremetal node set <NODE-UUID> --driver-info remote_image_share_type='nfs'
+For CIFS share:
+ openstack baremetal node set <NODE-UUID> --driver-info remote_image_share_type='cifs'
+
+5. For NFS remote_image_share_type , add "remote_image_server" and "remote_image_share_root" in the driver-info
+For example:
+ openstack baremetal node set <NODE-UUID> --driver-info remote_image_server=1.2.3.4 --driver-info remote_image_share_root='/home/ubuntu/nfsfolder'
+Note: Update NFS server ip as "remote_image_server" and folder name in "remote_image_share_root" where the NFS is mounted
+ 
+6. For CIFS remote_image_share_type , add "remote_image_share_root", "remote_image_server", "remote_image_user_name", "remote_image_user_password" and "image_share_root" in the driver-info
+For example:
+ openstack baremetal node set <NODE-UUID> --driver-info remote_image_server=1.2.3.4 --driver-info remote_image_share_root='/openstack' --driver-info image_share_root='/home/ubuntu/sambafolder' --driver-info remote_image_share_type='cifs' --driver-info remote_image_user_name='guest' --driver-info remote_image_user_password='guest'
+
+Note: Update CIFS server ip as "remote_image_server", folder name in "remote_image_share_root" where the CIFS URL, image_share_root is the local folder name where the CIFS is mounted on the ironic setup, username to access CIFS in "remote_image_user_name" and password to access CIFS in "remote_image_password"
+
+7. Add uefi bootable bootloader location in the driver info
+For example:
+ openstack baremetal node set <NODE-UUID> --driver-info bootloader='http://1.2.3.4/bootloader.efi'
+
+8. Add required kernel_append params in the instance info
+For example:
+ openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1'
+
+9. Complete steps 10 to 15 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. 
+This will complete the OS provisioning through virtual media and the installed OS boots up on the system
+
+
+== IO firmware update using HPE Smart Update Manager  ==
+
+sdflex-redfish hardware type supports IO firmware update using HPE Smart Update Manager (HPE SUM) as a clean step "update_firmware_sum".
+
+Pre-requisites:
+* The deploy ramdisk (SLES/RHEL) containing required drivers. Refer to section [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#adding-components-to-the-service-os-ramdisk  Adding components to the Service OS ramdisk]
+* Superdome Flex server firmware bundle version 1.0.152 or above.<br />
+1. The SUM update log files are collected and stored as tar files on the conductor node.
+The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf and set '''deploy_logs_local_path''' to modify the default.
+   [agent]
+   deploy_logs_local_path = /var/log/ironic/deploy
+2. Restart ironic-conductor. <br/>
+3. Create a json file with following contents, say 'update.json':
+   [{"interface": "management",
+     "step": "update_firmware_sum",
+     "args": {"url": "http://2.2.2.2/bp-SuperdomeFlex-2020-09-05-00.iso",
+              "checksum": "eb5810601c0cf12eabe2ead026f9af5b0ec7dbd07f165d0ebbae728b539bf9c0"
+             }
+   }]
+'''url''': URL for the HPE Superdome Flex I/O Service Pack ISO.<br/>
+'''checksum''': sha256 checksum of the HPE Superdome Flex I/O Service Pack ISO.
+
+4. Perform clean step for SUM based IO firmware update using following command:
+   openstack baremetal node clean <node UUID> --clean-steps ./update.json
+
+'''NOTE: '''
+*Once IO firmware update completes, the node moves to manage state. 
+*Logs are available at path '''deploy_logs_local_path'''.
+*Log file name format is '''node_uuid_cleaning_date-timestamp.tar.gz'''.
+
+== Boot from pre-provisioned Fiber Channel volume ==
+
+1. Pre-requisites:
+* Superdome Flex 280 server with at least one FC card which is connected to FC storage.
+
+2. Configuration:
+* Add sdflex-redfish as deploy interface in ironic.conf and restart the ironic conductor service
+ [DEFAULT]
+ enabled_deploy_interfaces = fake,iscsi,direct,sdflex-redfish
+3. Attach the FC volume(pre-provisioned with OS) to Superdome Flex 280 nPar from  the FC storage <br />
+4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 13 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+5. Update the baremetal node with bfpv=true in the driver-info
+ openstack baremetal node set <NODE_UUID> --driver-info bfpv='true' remote_image_share_root='/home/ubuntu/nfsfolder'
+6. Add the root hint of the FC volume i.e. either the serial number or wwpn of the volume which is attached to the baremetal.
+ openstack baremetal node set <NODE_UUID> --property root_device='{"serial":"600c0ff0003c74492ec0865f01000000"}'
+7. Complete steps 14 and 15 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+This will boot up the OS from the pre-provisioned FC volume on the Superdome Flex 280 nPar.
 
 
