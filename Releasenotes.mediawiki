@@ -5,15 +5,15 @@
 New Features / Enhancements:
 * OpenStack Ironic '''Ussuri''' release support for Superdome Flex server as well
 
-Bug Fix:
-Issue with '''sdflex-ironic-driver version 1.2.0''':  The default deploy-interface for '''sdflex-ironic-driver''' is changed from "direct" to "sdflex-redfish" in stable/ussuri. This is a compatibility issue in the upgrade use case from stable/train release to stable/ussuri.
+Bug Fix:<br>
+* Issue with '''sdflex-ironic-driver version 1.2.0''':  The default deploy-interface for '''sdflex-ironic-driver''' is changed from "direct" to "sdflex-redfish" in stable/ussuri. This is a compatibility issue in the upgrade use case from stable/train release to stable/ussuri.
 
-Impact: In case "sdflex-redfish" added to enabled_deploy_interfaces in ironic configuration file,  if you create a new node without specifying any deploy interface, it picks the "sdflex-redfish" as default deploy interface. "sdflex-redfish" deploy interface is required only for the feature boot from pre-provisioned Fiber Channel volume (node with --driver-info bfpv='true') and hence it need not be default deploy interface.
+* Impact: In case "sdflex-redfish" added to enabled_deploy_interfaces in ironic configuration file,  if you create a new node without specifying any deploy interface, it picks the "sdflex-redfish" as default deploy interface. "sdflex-redfish" deploy interface is required only for the feature boot from pre-provisioned Fiber Channel volume (node with --driver-info bfpv='true') and hence it need not be default deploy interface.
 
-Default deploy interface for a node created with '''sdflex-ironic-driver''' version prior to 1.2.0 is "direct"
-Default deploy interface for a node created with '''sdflex-ironic-driver''' version 1.2.0 is "sdflex-redfish"
+Default deploy interface for a node created with '''sdflex-ironic-driver''' version prior to 1.2.0 is "direct"<br>
+Default deploy interface for a node created with '''sdflex-ironic-driver''' version 1.2.0 is "sdflex-redfish"<br>
 
-Fix done with '''sdflex-ironic-driver version''' 1.2.1: Default deploy interface for a node created is "direct".
+* Fix done with '''sdflex-ironic-driver version''' 1.2.1: Default deploy interface for a node created is "direct".
 
 Note: if you have node(s) created with '''sdflex-ironic-driver''' version 1.2.0 and not for boot from pre-provisioned Fiber Channel volume (node with --driver-info bfpv='true'), please run the following command  to update the deploy interface to 'direct' for the consistency
 
