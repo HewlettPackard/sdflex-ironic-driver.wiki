@@ -2,11 +2,17 @@
 
 '''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex 280 and HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following value add features in addition to the features of Ironic '''redfish''' hardware type.
 
+'''sdflex-ironic-driver version 1.2.1'''
+:Superdome Flex 280 Server
+:* Bug fix to take 'direct' as the default deploy interface
+:Superdome Flex Server'''
+:* Support for OpenStack Ironic '''Ussuri''' release
+
 '''sdflex-ironic-driver version 1.2.0 with Superdome Flex 280 Server Firmware Bundle version 1.0.152 onwards'''
-* Virtual Media based OS provisioning: an alternate to regular LAN boot, it is a PXE less OS provisioning using Virtual Media.
-* IO Firmware update using SUM: provides mechanism to update the IO firmware using HPE Smart Update Manager
-* Boot from pre-provisioned Fiber Channel volume (SAN boot)
-* Support for OpenStack Ironic '''Ussuri''' release
+* Virtual Media based OS provisioning: an alternate to regular LAN boot, it is a PXE less OS provisioning using Virtual Media (only for Superdome Flex 280 servers)
+* IO Firmware update using SUM: provides mechanism to update the IO firmware using HPE Smart Update Manager (only for Superdome Flex 280 servers)
+* Boot from pre-provisioned Fiber Channel volume - SAN boot (only for Superdome Flex 280 servers)
+* Support for OpenStack Ironic '''Ussuri''' release (only for Superdome Flex 280 servers)
 
 '''sdflex-ironic-driver version 1.1.0 with Superdome Flex Server Firmware Bundle version 3.25.43 onwards'''
 * UEFI HTTP boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified HTTP boot file url only.
