@@ -513,7 +513,7 @@ For example:
 * Add sdflex-redfish-vmedia as boot interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
  enabled_boot_interfaces = iscsi,direct,sdflex-redfish,sdflex-redfish-vmedia
-3. Create the Ironic node with sdflex-redfish-vmedia as a boot interface and complete steps of 1 through 9 [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]<br />
+3. Create the Ironic node with sdflex-redfish-vmedia as a boot interface and complete steps of 1 through 9 [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]<br />
 4. Update driver-info with the remote image share details.<br />
 For NFS share:
  openstack baremetal node set <NODE-UUID> --driver-info remote_image_share_type='nfs'
@@ -539,7 +539,7 @@ For example:
 For example:
  openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1'
 
-9. Complete steps 10 to 15 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. 
+9. Complete steps 10 to 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. 
 This will complete the OS provisioning through virtual media and the installed OS boots up on the system
 
 
@@ -548,7 +548,7 @@ This will complete the OS provisioning through virtual media and the installed O
 sdflex-redfish hardware type supports IO firmware update using HPE Smart Update Manager (HPE SUM) as a clean step "update_firmware_sum".
 
 Pre-requisites:
-* The deploy ramdisk (SLES/RHEL) containing required drivers. Refer to section [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#adding-components-to-the-service-os-ramdisk  Adding components to the Service OS ramdisk]
+* The deploy ramdisk (SLES/RHEL) containing required drivers. Refer to section [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#adding-components-to-the-service-os-ramdisk  Adding components to the Service OS ramdisk]
 * Superdome Flex server firmware bundle version 1.0.152 or above.<br />
 1. The SUM update log files are collected and stored as tar files on the conductor node.
 The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf and set '''deploy_logs_local_path''' to modify the default.
@@ -583,12 +583,12 @@ The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf 
  [DEFAULT]
  enabled_deploy_interfaces = fake,iscsi,direct,sdflex-redfish
 3. Attach the FC volume(pre-provisioned with OS) to Superdome Flex 280 nPar from  the FC storage <br />
-4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 13 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 13 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 5. Update the baremetal node with bfpv=true in the driver-info
  openstack baremetal node set <NODE_UUID> --driver-info bfpv='true' remote_image_share_root='/home/ubuntu/nfsfolder'
 6. Add the root hint of the FC volume i.e. either the serial number or wwpn of the volume which is attached to the baremetal.
  openstack baremetal node set <NODE_UUID> --property root_device='{"serial":"600c0ff0003c74492ec0865f01000000"}'
-7. Complete steps 14 and 15 of [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+7. Complete steps 14 and 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 This will boot up the OS from the pre-provisioned FC volume on the Superdome Flex 280 nPar.
 
 
