@@ -229,8 +229,8 @@ The OS boots up in secure boot mode.
 == Provisioning OS with Directed LAN boot configured ==
 
 1. Complete steps 1 through 9 of one of the following tasks:
-* [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] with netboot option <br />
-* [https://github.hpe.com/sdflex/sdflex-ironic-driver/wiki#Provisioning-OS-with-secure-boot-enabled Provisioning OS with secure boot enabled] <br />
+* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] with netboot option <br />
+* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Provisioning-OS-with-secure-boot-enabled Provisioning OS with secure boot enabled] <br />
 
 2. Set directed lanboot in driver_info of the ironic node.
 For sdflex-ironic-driver version 1.0.0, use the following command
