@@ -394,7 +394,8 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
                       "size_gb": 100,
                       "raid_level": "1",
                        "controller": "MSCC SmartRAID 3154-8e in Slot 2085",
-                       "physical_disks": ["CN1:1:2", "CN1:1:3"]
+                       "physical_disks": ["CN1:1:2", "CN1:1:3"],
+                       "is_root_volume": true
                       }
                      ]
    }
