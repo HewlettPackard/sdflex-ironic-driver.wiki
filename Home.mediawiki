@@ -382,7 +382,7 @@ Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail
 
 == RAID Configuration ==
 
-For more information about in-band RAID functionality supported by the sdflex-redfish hardware type, see "https://docs.openstack.org/ironic/rocky/admin/raid.html#raid".<br />
+For more information about in-band RAID functionality, see "https://docs.openstack.org/ironic/ussuri/admin/raid.html#raid".<br />
 
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
