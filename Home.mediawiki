@@ -43,7 +43,7 @@
 
 '''NOTE: '''
 * In case of sdflex-ironic-driver version 1.0.0, need to install sdflexutils version 1.0.1 prior to installing sdflex-ironic-driver. Starting from sdflex-ironic-driver version 1.1.0, the required sdflexutils library is automatically installed and no need to install it separately.
-* Install sdflex-ironic-driver version 1.1.0 in case of Superdome Flex Servers as sdflex-ironic-driver version 1.2.0 is supported only for Superdome Flex 280 servers.
+
 
 
 == Enabling Openstack Ironic with '''sdflex-redfish''' hardware type ==
