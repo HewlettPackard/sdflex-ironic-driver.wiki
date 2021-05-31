@@ -194,7 +194,7 @@
 
 </table>
 
-Note: '''sdflex-ironic-driver version 1.2.2 & 1.2.1''' are bug fix releases. See ReleaseNotes page for details.
+Note: '''sdflex-ironic-driver version 1.2.2 & 1.2.1''' are bug fix releases. See [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki/Releasenotes ReleaseNotes] page for details.
 
 == Prerequisites ==
 
