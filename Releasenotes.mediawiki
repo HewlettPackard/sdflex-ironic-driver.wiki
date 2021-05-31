@@ -1,5 +1,24 @@
 == sdflex-ironic-driver Releasenotes ==
 
+=== Version 1.4.0 ===
+
+New Features / Enhancements:
+* OpenStack Ironic '''Wallaby''' release support for Superdome Flex 280 server
+
+=== Version 1.3.0 ===
+
+New Features / Enhancements applicable for both Superdome Flex 280 and Superdome Flex servers:
+* OpenStack Ironic '''Victoria''' 
+* DHCP less OS provisioning
+* Support for Standalone Ironic
+
+=== Version 1.2.2 ===
+
+Bug fixes:
+* Fixed sdflex-ironic-driver requirements
+* Fixed Inspection issue with sdflex-ironic-driver
+* Fixed issue with populating root hint while creating RAID volumes with storcli based controllers
+
 === Version 1.2.1 ===
 
 New Features / Enhancements:
