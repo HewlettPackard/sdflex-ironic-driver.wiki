@@ -198,7 +198,7 @@ Note: '''sdflex-ironic-driver version 1.2.2 & 1.2.1''' are bug fix releases. See
 
 == Prerequisites ==
 
-* Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure.
+Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure.
 
 <table>
 <tr>
@@ -270,9 +270,9 @@ For example:
  openstack port create --mac-address 08:00:69:11:22:33 --network ironic VIFport
 
 6. Associate the neutron port (VIFport) to the Ironic port.
- openstack baremetal port set <IRONIC-PORT> --extra vif_port_id=NEUTRON-PORT
+ openstack baremetal node vif attach --port-uuid <IRONIC-PORT> <NODE-UUID> <NEUTRON-PORT>
 For example: 
- openstack baremetal port set 9415296c-a25e-4d18-8f88-0d9f4d0eab34 --extra vif_port_id=734efc0c-bad2-4fa6-b1c0-644d1b63a501
+ openstack baremetal node vif attach --port-uuid 9415296c-a25e-4d18-8f88-0d9f4d0eab34 138ded88-6d10-4d05-8a97-0e2875d7377e 734efc0c-bad2-4fa6-b1c0-644d1b63a501
 
 7. Set the boot_mode to uefi.
  openstack baremetal node set <NODE-UUID> --property capabilities='boot_mode:uefi'
@@ -354,10 +354,9 @@ For example:
  openstack port create --mac-address 08:00:69:17:ac:7a --network private VIFport
 
 5. Associate the neutron port (VIFport) to the OpenStack Ironic port:
- openstack baremetal port set <Ironic port> --extra vif_port_id=<Neutron port>
-
-For example:
- openstack baremetal port set f8efa703-94de-4e9b-b26d-cc108967b26d --extra vif_port_id=7efd9df0-65a3-458c-9d5e-d9302c40a0bd
+ openstack baremetal node vif attach --port-uuid <IRONIC-PORT> <NODE-UUID> <NEUTRON-PORT>
+For example: 
+ openstack baremetal node vif attach --port-uuid 9415296c-a25e-4d18-8f88-0d9f4d0eab34 138ded88-6d10-4d05-8a97-0e2875d7377e 734efc0c-bad2-4fa6-b1c0-644d1b63a501
 
 6. Set the boot_mode and boot_interface:
  openstack baremetal node set <Node UUID> --property capabilities='boot_mode:uefi'
@@ -453,8 +452,6 @@ BIOS setting can be applied on the node using manual cleaning step. The required
 
 Sample names and value keys are as follows:
  "BootSlots": "3,5",
- "HThread": "on",
- "RASMode": "on",
  "UrlBootFile": "tftp://1.2.3.4/tftp/bootx.efi",
  "UrlBootFile2": "tftp://1.2.3.5/tftp/bootx.efi"
 
@@ -785,4 +782,76 @@ The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf 
 7. Complete steps 14 and 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 This will boot up the OS from the pre-provisioned FC volume on the Superdome Flex 280 nPar.
 
+== DHCP less OS Provisioning ==
+Prerequisites: 
+* No DHCP service should be running in the network including neutron-dhcp.</br>
+* Wholedisk type of qcow2 to be used for image_source in instance-info.</br>
+* OpenStack V release or later </br>
+* simple-init element should be included in building centos7 the deploy ramdisk. Only centos7 deploy ramdisk to be used for this DHCPLess provisioning.</br>
+1.Ironic Configuration: <br/>
+Add "sdflex-redfish-dhcpless" as boot interface in ironic.conf and restart the ironic conductor service
+ [DEFAULT]
+ enabled_boot_interfaces = pxe,sdflex-redfish,sdflex-redfish-vmedia,sdflex-redfish-dhcpless
 
+2.  Enroll Superdome Flex nPar as a baremetal node with "sdflex-redfish" as driver and "sdflex-redfish-dhcpless" as a boot interface and follow the steps 1 to 4 and 7 through 11 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+
+3. In Step 8 make sure to set local as boot_option.
+
+ openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"local"}'
+
+4. In Step 11, make sure to use Wholedisk Image only.
+
+5. Add the network data to the baremetal node.
+
+ openstack baremetal node set <NODE_UUID> --network-data <network-data-script.json>
+
+Sample contents of network-data-script.json
+ {
+    "links":[
+       {
+          "id":"enp1s0",
+          "type":"phy",
+          "ethernet_mac_address":"1a:2b:3c:4d:5e:6f",
+          "mtu":1500
+      }
+    ],
+    "networks":[
+       {
+          "id":"provisioning IPv4",
+          "type":"ipv4",
+          "link":"enp1s0",
+          "ip_address":"1.2.3.4",
+          "netmask":"255.255.255.0",
+          "routes":[
+             {
+                "network":"1.2.3.0",
+                "netmask":"255.255.255.0",
+                "gateway":"1.2.3.1"
+             },
+             {
+                "network": "0.0.0.0",
+                "netmask": "0.0.0.0",
+                "gateway": "1.2.3.1"
+             }
+         ] ,
+          "network_id": ""
+       }
+    ],
+    "services":[
+       {
+          "type":"dns",
+          "address":"1.2.3.1"
+       }
+    ]
+ }
+
+6. Add uefi bootable bootloader location in the driver info.<br/>
+For example:
+ openstack baremetal node set <NODE-UUID> --driver-info bootloader='http://1.2.3.4/bootloader.efi'
+
+7. Add required kernel_append params in the instance info.<br/>
+For example:
+
+ openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1 ipv6.disable=1'
+
+8. Complete steps 12 and 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br/>
