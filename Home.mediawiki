@@ -598,7 +598,7 @@ For more information about in-band RAID functionality, see "https://docs.opensta
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
 '''Create RAID (ssacli based): '''<br />
-1. Create a json file set-raidconfig.json with the following contents
+1. Create a json file set-raidconfig.json to specify the required target RAID configuration. Following can be used as sample contents. Note that an optional parameter interface_type can also be set to sas or sata however, to create the RAID volumes with NVMe drives, exclude this parameter.
    {
    "logical_disks": [
                      {
