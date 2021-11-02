@@ -221,8 +221,6 @@ SUM based IO firmware update and BIOS settings </td>
 
 </table>
 
-Note: '''sdflex-ironic-driver version 1.2.2 & 1.2.1''' are bug fix releases. See [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki/Releasenotes ReleaseNotes] page for details.
-
 == Prerequisites ==
 
 Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure.
