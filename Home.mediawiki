@@ -9,13 +9,32 @@
 <td> Features </td>
 <td> Version 1.4.0 </td>
 <td> 1.3.0 </td>
-<td> 1.2.x </td>
+</tr>
+
+<tr>
+<td> RAID config support for the Trimode controller <br />
+'''Adaptec SmartRAID Ultra 3258P-32i''' including NVMe drives</td>
+<td> New </td>
+<td> X </td>
+</tr>
+
+<tr>
+<td> Deploy Steps support for RAID configuration, <br />
+SUM based IO firmware update and BIOS settings </td>
+<td> New </td>
+<td> X </td>
+</tr>
+
+<tr>
+<td> RAID config support for the Trimode controller <br />
+'''Adaptec SmartRAID Ultra 3258P-32i''' including NVMe drives</td>
+<td> New </td>
+<td> X </td>
 </tr>
 
 <tr>
 <td> Support for OpenStack Ironic release '''Wallaby'''</td>
 <td> New </td>
-<td> X </td>
 <td> X </td>
 </tr>
 
@@ -23,91 +42,78 @@
 <td> Support for OpenStack Ironic release '''Victoria'''</td>
 <td>  </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> DHCP Less OS provisioning </td>
 <td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> Support for Standalone Ironic </td>
 <td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> Boot from Pre Provisioned FC Volume </td>
 <td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> OS provisioning with UEFI HTTP boot configured </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> New </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> Virtual Media based OS provisioning </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> New </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> IO Firmware update using SUM </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> New </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> Secure boot </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> New </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> Directed LAN boot </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> Parity from 1.x </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> BIOS settings </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> Parity from 1.x </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> Firmware update </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> Parity from 1.x </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> RAID configuration </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> Parity from 1.x </td>
+<td> Parity from 2.x </td>
 </tr>
 
 <tr>
 <td> Hardware disk erase </td>
 <td> Parity </td>
-<td> Parity </td>
-<td> Parity from 1.x </td>
+<td> Parity from 2.x </td>
 </tr>
 
 </table>
@@ -657,7 +663,7 @@ This clean step ''erase_devices'' is supported when the agent ramdisk contains t
 In-band vs out-of-band] for more information on enabling/disabling a clean step.
 
 Clean step ''erase_devices'' can also be performed manually when the node is in ''manageable'' state and here is an example.
- openstack baremetal node clean <node UUID> --clean-steps --clean-steps '[{"interface": "deploy", "step": "erase_devices"}]'
+ openstack baremetal node clean <node UUID> --clean-steps '[{"interface": "deploy", "step": "erase_devices"}]'
 
 
 == Provisioning OS with UEFI HTTP boot configured ==
