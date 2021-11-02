@@ -665,11 +665,11 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
 
 == DISK Erase ==
 
-The ''sdflex-redfish'' hardware type supports the in-band clean step ''erase_devices''. It erases all the disks, including the disks visible to OS and the raw disks visible to the respective Storage controller utility ( ''ssacli'' for HPE 3154 ‐ 8e, 3162-8i /e controllers and ''storcli'' for HPE 9361 ‐ 4i controllers).
+The ''sdflex-redfish'' hardware type supports the in-band clean step ''erase_devices''. It erases all the disks, including the disks visible to OS and the raw disks visible to the respective Storage controller utility.
 
 The disk erasure via ''shred'' is used to erase disks visible to the OS and its implementation is available in Ironic Python Agent. To erase disks connected to the Storage Controller, the respective Storage controller utility is used. Storage controller utilities support various erase methods. For more information on supported erase methods, see the respective controller utility documentation.
 
-This clean step ''erase_devices'' is supported when the agent ramdisk contains the'''sdflexutils ''' library. This clean step is performed as part of automated cleaning and it is disabled by default. See [https://docs.openstack.org/ironic/rocky/admin/cleaning.html#inbandvsoutofbandcleaning 
+This clean step ''erase_devices'' is supported when the agent ramdisk contains the '''sdflexutils ''' library. This clean step is performed as part of automated cleaning and it is disabled by default. See [https://docs.openstack.org/ironic/wallaby/admin/cleaning.html#inbandvsoutofbandcleaning 
 In-band vs out-of-band] for more information on enabling/disabling a clean step.
 
 Clean step ''erase_devices'' can also be performed manually when the node is in ''manageable'' state and here is an example.
