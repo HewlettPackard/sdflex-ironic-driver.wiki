@@ -233,16 +233,12 @@ Install and configure Openstack Ironic. Refer to the document ‘[https://suppor
 <td> OpenStack Ironic Version </td>
 </tr>
 <tr>
-<td> 1.4.0 </td>
+<td> 1.4.x </td>
 <td> Wallaby </td>
 </tr>
 <tr>
 <td> 1.3.0 </td>
 <td> Victoria </td>
-</tr>
-<tr>
-<td> 1.2.x </td>
-<td> Ussuri </td>
 </tr>
 </table>
 
