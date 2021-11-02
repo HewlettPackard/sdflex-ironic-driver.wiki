@@ -563,7 +563,7 @@ The in-band clean step features like RAID configuration, Disk erase, SUM based f
 * The respective RAID controller utilities and drivers from the HPE Superdome Flex I/O Service Pack(for RAID and Disk Erase)<br />
 * The respective drivers and utilities for the respective IO cards. 
 Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail?swItemId=MTX_587365fc728541b9aae6605b94#tab-history HPE Superdome Flex Server I/O Service Pack] ISO <br/>
-
+* Other utilities/packages required: lspci, unzip, strings if these are not already present in the ramdisk
 '''Sample steps of installing these components in to the Service OS ramdisk''':
 # Open the deploy ramdisk <br />
 ##Copy the deploy ramdisk to current directory
@@ -574,7 +574,7 @@ Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail
 # Copy and Install the required components <br />
 ## Download sdflexutils pypi module
 ## Copy respective driver and the utility rpms based on the deploy ramdisk OS from the [https://support.hpe.com/hpsc/swd/public/detail?swItemId=MTX_587365fc728541b9aae6605b94#tab-history HPE Superdome Flex Server I/O Service Pack] and labeled “Software—CD”. Please add following:
-### For "HPE 3154 ‐ 8e, 3162-8i /e RAID Controller":
+### For "HPE 3154 ‐ 8e, 3162-8i /e RAID Controllers" or "Adaptec SmartRAID Ultra 3258P-32i /e RAID Controller":
 #### Linux HPE Smart Storage Administrator (HPE SSA) CLI for Linux 64-bit
 #### HPE Superdome Flex SmartRAID 3100 (64-bit) Driver
 ### For "HPE 9361 ‐ 4i RAID Controller":
@@ -582,7 +582,7 @@ Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail
 #### HPE Superdome Flex MegaRAID SAS 9361-4i controller Driver
 ## Perform chroot, install sdflexutils, required rpms and then exit<pre>
  sudo chroot .</pre><pre>
- pip install sdflexutils</pre><pre>
+ pip3 install sdflexutils</pre><pre>
  rpm ivh <respective rpm></pre><pre>
  rpm – ivh <respective rpm></pre><pre>
  exit</pre>
