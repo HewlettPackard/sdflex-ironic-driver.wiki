@@ -4,8 +4,9 @@
 
 New Features / Enhancements:
 * OpenStack Ironic '''Wallaby''' release support
-* RAID configuration support for Trimode controller Adaptec SmartRAID Ultra 3258P-32i /e with all the supported (SAS, SATA and NVMe). Enable with sdflexutils version 1.4.1 onwards
-* Hardware Disk Erase support for Trimode controller Adaptec SmartRAID Ultra 3258P-32i /e with all the supported (SAS, SATA and NVMe). Enable with sdflexutils version 1.4.1 onwards
+* RAID configuration support for Tri-Mode controller '''Adaptec SmartRAID Ultra 3258P-32i /e''' with all the supported (SAS, SATA and NVMe). Enabled with sdflexutils version 1.4.1 onwards
+* Hardware Disk Erase support for Tri-Mode controller '''Adaptec SmartRAID Ultra 3258P-32i /e''' with all the supported (SAS, SATA and NVMe). Enabled with sdflexutils version 1.4.1 onwards
+* '''Deploy Steps''' support for RAID configuration, SUM based IO firmware update and BIOS settings
 
 === Version 1.3.0 ===
 
