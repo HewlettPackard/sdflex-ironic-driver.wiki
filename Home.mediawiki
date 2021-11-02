@@ -19,7 +19,7 @@
 </tr>
 
 <tr>
-<td> Hardware Diskearase support for the Tri-Mode controller <br />
+<td> Hardware disk erase support for the Tri-Mode controller <br />
 '''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives***</td>
 <td> New </td>
 <td> X </td>
