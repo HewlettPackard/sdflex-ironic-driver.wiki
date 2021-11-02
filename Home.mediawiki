@@ -117,7 +117,7 @@ SUM based IO firmware update and BIOS settings </td>
 </tr>
 
 </table>
-'''NOTE: '''RAID configuration and Hardware Diskerase support for the Trimode controller '''Adaptec SmartRAID Ultra 3258P-32i''' enabled in sdflexutils version 1.4.1 onwards. 
+'''NOTE: '''RAID configuration and Hardware disk erase support for the Tri-Mode controller '''Adaptec SmartRAID Ultra 3258P-32i /e''' enabled in sdflexutils version 1.4.1 onwards. 
 
 '''Openstack Ironic value add Features  for Superdome Flex Server:'''
 <table>
