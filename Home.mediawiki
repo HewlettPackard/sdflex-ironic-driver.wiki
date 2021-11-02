@@ -2,7 +2,7 @@
 
 '''sdflex-ironic-driver''' is a package that provide a hardware type '''sdflex-redfish''' for OpenStack Ironic that manages HPE Superdome Flex 280 and HPE Superdome Flex Servers in cloud environment including OS provisioning. '''sdflex-ironic-driver''' uses '''sdflexutils''' library to perform the required operations on SuperdomeFlex using the RMC management redfish interface. This package enables following value add features in addition to the features of Ironic '''redfish''' hardware type.
 
-'''Openstack Ironic value add Features  for Superdome Flex  280 Server'''
+'''Openstack Ironic value add Features  for Superdome Flex  280 Server:'''
 <table>
 
 <tr>
@@ -117,11 +117,9 @@ SUM based IO firmware update and BIOS settings </td>
 </tr>
 
 </table>
-'''NOTE: '''
-*RAID configuration and Hardware Diskerase support for the Trimode controller <br />
-'''Adaptec SmartRAID Ultra 3258P-32i''' enabled in sdflexutils version 1.4.1 onwards. 
+'''NOTE: '''RAID configuration and Hardware Diskerase support for the Trimode controller '''Adaptec SmartRAID Ultra 3258P-32i''' enabled in sdflexutils version 1.4.1 onwards. 
 
-'''Openstack Ironic value add Features  for Superdome Flex Server'''
+'''Openstack Ironic value add Features  for Superdome Flex Server:'''
 <table>
 
 <tr>
