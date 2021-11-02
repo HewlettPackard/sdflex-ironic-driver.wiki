@@ -249,11 +249,6 @@ Install and configure Openstack Ironic. Refer to the document ‘[https://suppor
 2. Install sdflex-ironic-driver PyPI module:
  pip install sdflex-ironic-driver
 
-'''NOTE: '''
-* In case of sdflex-ironic-driver version 1.0.0, need to install sdflexutils version 1.0.1 prior to installing sdflex-ironic-driver. Starting from sdflex-ironic-driver version 1.1.0, the required sdflexutils library is automatically installed and no need to install it separately.
-
-
-
 == Enabling Openstack Ironic with '''sdflex-redfish''' hardware type ==
 
 1. Add the following to the existing ironic.conf configuration.
