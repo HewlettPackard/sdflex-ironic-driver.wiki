@@ -605,7 +605,7 @@ Here is an example to perform clean steps for RAID creation and RAID deletion wi
     "step": "create_configuration"
    }]
 3. Set target-raid-config to the node
- openstack baremetal node set --target-raid-config create-raid.json <node UUID>
+ openstack baremetal node set --target-raid-config ./set-raidconfig.json <node UUID>
 4. Perform clean step for raid creation using the command
  openstack baremetal node clean <node> --clean-steps ./create-raid.json
 
