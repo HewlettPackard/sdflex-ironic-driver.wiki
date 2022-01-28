@@ -715,7 +715,7 @@ For example:
 1. Pre-requisites:
 * Either NFS or CIFS share folder which is accessible from the OpenStack Ironic system with write permission.
 * Mount NFS or CIFS share folder on to OpenStack Ironic system.<br />
-* OpenStack Ironic setup with Victoria release
+* OpenStack Ironic setup with Ussuri release or later
 2. Configuration:
 * Add sdflex-redfish-vmedia as boot interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
