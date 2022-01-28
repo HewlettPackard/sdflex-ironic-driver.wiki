@@ -582,7 +582,7 @@ Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail
 
 == RAID Configuration ==
 
-For more information about in-band RAID functionality, see "https://docs.openstack.org/ironic/ussuri/admin/raid.html#raid".<br />
+For more information about in-band RAID functionality, see "https://docs.openstack.org/ironic/wallaby/admin/raid.html#raid".<br />
 
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
@@ -715,7 +715,7 @@ For example:
 1. Pre-requisites:
 * Either NFS or CIFS share folder which is accessible from the OpenStack Ironic system with write permission.
 * Mount NFS or CIFS share folder on to OpenStack Ironic system.<br />
-* OpenStack Ironic setup with Ussuri release
+* OpenStack Ironic setup with Victoria release
 2. Configuration:
 * Add sdflex-redfish-vmedia as boot interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
