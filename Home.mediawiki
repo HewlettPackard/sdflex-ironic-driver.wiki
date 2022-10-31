@@ -7,223 +7,222 @@
 
 <tr>
 <td> Features </td>
-<td> Version 1.4.0 </td>
-<td> 1.3.0 </td>
+<td> Version 1.5.x </td>
+<td> 1.4.x </td>
 </tr>
 
 <tr>
 <td> RAID configuration support for the Tri-Mode controller <br />
 '''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives***</td>
+<td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> Hardware disk erase support for the Tri-Mode controller <br />
 '''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives***</td>
+<td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> '''Deploy Steps''' support for RAID configuration, <br />
 SUM based IO firmware update and BIOS settings </td>
+<td> Parity </td>
+<td> New </td>
+</tr>
+
+<tr>
+<td> Support for OpenStack Ironic release '''Zed'''</td>
 <td> New </td>
 <td> X </td>
 </tr>
 
 <tr>
 <td> Support for OpenStack Ironic release '''Wallaby'''</td>
-<td> New </td>
 <td> X </td>
-</tr>
-
-<tr>
-<td> Support for OpenStack Ironic release '''Victoria'''</td>
-<td>  </td>
 <td> New </td>
 </tr>
 
 <tr>
 <td> DHCP Less OS provisioning </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> Support for Standalone Ironic </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> Boot from Pre Provisioned FC Volume </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> OS provisioning with UEFI HTTP boot configured </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Virtual Media based OS provisioning </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> IO Firmware update using SUM </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Secure boot </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Directed LAN boot </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> BIOS settings </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Firmware update </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> RAID configuration </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Hardware disk erase </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 </table>
-'''NOTE: '''RAID configuration and Hardware disk erase support for the Tri-Mode controller '''Adaptec SmartRAID Ultra 3258P-32i /e''' enabled in sdflexutils version 1.4.1 onwards. 
 
 '''Openstack Ironic value add Features  for Superdome Flex Server:'''
 <table>
 
 <tr>
 <td> Features </td>
-<td> Version 1.4.0 </td>
-<td> 1.3.0 </td>
+<td> Version 1.5.x </td>
+<td> 1.4.x </td>
+</tr>
+
+<tr>
+<td> Support for OpenStack Ironic release '''Zed'''</td>
+<td> New </td>
+<td> X </td>
 </tr>
 
 <tr>
 <td> Support for OpenStack Ironic release '''Wallaby'''</td>
-<td> New </td>
 <td> X </td>
+<td> New </td>
 </tr>
 
 <tr>
 <td> '''Deploy Steps''' support for RAID configuration, <br />
 SUM based IO firmware update and BIOS settings </td>
+<td> Parity </td>
 <td> New </td>
-<td> X </td>
 </tr>
 
 <tr>
 <td> Virtual Media based OS provisioning </td>
-<td> New </td>
-<td> X </td>
-</tr>
-
-<tr>
-<td> Support for OpenStack Ironic release '''Victoria'''</td>
-<td>  </td>
+<td> Parity </td>
 <td> New </td>
 </tr>
 
 <tr>
 <td> DHCP Less OS provisioning </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> Support for Standalone Ironic </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> Boot from Pre Provisioned FC Volume </td>
 <td> Parity </td>
-<td> New </td>
+<td> Parity from 1.3.x </td>
 </tr>
 
 <tr>
 <td> OS provisioning with UEFI HTTP boot configured </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> IO Firmware update using SUM </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Secure boot </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Directed LAN boot </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> BIOS settings </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Firmware update </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> RAID configuration </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 <tr>
 <td> Hardware disk erase </td>
 <td> Parity </td>
-<td> Parity from 2.x </td>
+<td> Parity from 1.2.x </td>
 </tr>
 
 </table>
 
 == Prerequisites ==
 
-Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure.
+Install and configure Openstack Ironic. Refer to the document ‘[https://support.hpe.com/hpesc/public/docDisplay?docLocale=en_US&docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’] or Superdome Flex 280 Server OS Installation Guide and the section ‘Installing and configuring Openstack Ironic’ for procedure.
 
 <table>
 <tr>
@@ -231,12 +230,12 @@ Install and configure Openstack Ironic. Refer to the document ‘[https://suppor
 <td> OpenStack Ironic Version </td>
 </tr>
 <tr>
-<td> 1.4.x </td>
-<td> Wallaby </td>
+<td> 1.5.x </td>
+<td> Zed </td>
 </tr>
 <tr>
-<td> 1.3.0 </td>
-<td> Victoria </td>
+<td> 1.4.x </td>
+<td> Wallaby </td>
 </tr>
 </table>
 
@@ -280,7 +279,7 @@ For example:
 
 5. Create a network port.
  openstack port create --mac-address <MAC-ADDRESS-CHASSISMAC> --network <NETWORK> <PORT NAME>
-NOTE: Provide the address for the chassis NIC that is not connected to the network.
+NOTE: Provide the address for the chassis NIC that is connected to the network.
 
 For example:
  openstack port create --mac-address 08:00:69:11:22:33 --network ironic VIFport
@@ -293,30 +292,22 @@ For example:
 7. Set the boot_mode to uefi.
  openstack baremetal node set <NODE-UUID> --property capabilities='boot_mode:uefi'
 
-8. Set the boot_option.
-
-For netboot:
- openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"netboot"}'
-
-For local boot:
- openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"local"}' 
-
-9. Set the hardware details to Ironic node properties.
+8. Set the hardware details to Ironic node properties.
  openstack baremetal node set <NODE-UUID> --property cpus=<NUMBER-CPUs> --property memory_mb=<MEMORY-SIZE> --property local_gb=<LOCAL-STORAGE-SIZE> --property cpu_arch=<CPU-ARCHITECTURE>
 
 For example: 
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e--property cpus=4 --property memory_mb=761408 --property local_gb=20 --property cpu_arch=x86_64
 
-NOTE: Ironic Inspector can be configured to automatically fetch hardware details and populate in Ironic nodeproperties. If the ironic inspector is configured, the following command can be used. 
+NOTE: Ironic Inspector can be configured to automatically fetch hardware details and populate in Ironic node properties. If the ironic inspector is configured, the following command can be used. 
  openstack baremetal node inspect <NODE-UUID>
 
-10. Set the Glance IDs of deploy images (Ramdisk and kernel).
+9. Set the Glance IDs of deploy images (Ramdisk and kernel).
  openstack baremetal node set <NODE-UUID> --driver-info deploy_ramdisk=<RAMDISK-GLANCE-ID> --driver-info deploy_kernel=<KERNEL-GLANCE-ID>
 
 For example:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver-info deploy_ramdisk=b28e2d32-806e-46ad-8c1b-1f5e1b764bad --driver-info deploy_kernel=a9a82fc6-85e7-4b23-b54c-fcb022ef5c9a
 
-11. Set the user OS image details. Set the image_source value with the respective OS image glance ID in the instance_info of the node.
+10. Set the user OS image details. Set the image_source value with the respective OS image glance ID in the instance_info of the node.
  openstack baremetal node set <NODE-UUID> --instance-info image_source=<GLANCE-ID-USER-OS-IMAGE> --instance-info root_gb=SIZE
 
 For example: 
@@ -324,18 +315,18 @@ For example:
 
 NOTE: Incase of Boot from Pre-provisioned FC volume, this image source is still needed for the purpose of validation and will not be used for provisioning.
 
-12. Perform node validate.
+11. Perform node validate.
  openstack baremetal node validate <NODE-UUID>
 
-13. Move the ironic node provision state to manage.
+12. Move the ironic node provision state to manage.
  openstack baremetal node manage <NODE-UUID>
 
-14. Move ironic node provision state to provide.
+13. Move ironic node provision state to provide.
  openstack baremetal node provide <NODE-UUID>
 
 NOTE: If automated_clean is set to true in /etc/ironic/ironic.conf, an automated clean will be performed.
 
-15. Provision OS.
+14. Provision OS.
  openstack baremetal node deploy <NODE-UUID>
 Once the OS provisioning is complete, it moves the ironic node provision state to active and initiates the OS boot.
 
@@ -378,13 +369,8 @@ For example:
  openstack baremetal node set <Node UUID> --property capabilities='boot_mode:uefi'
  openstack baremetal node set <Node UUID> --boot-interface sdflex-redfish
 
-7. Set the boot_option and secure_boot:
-<div style="margin-left:0.9882in;margin-right:0in;">For netboot with secure boot enabled:</div>
- openstack baremetal node set <Node UUID> --instance-info capabilities='{"boot_option": "netboot", "secure_boot": "true"}'
-
-For localboot with secure boot enabled:
- openstack baremetal node set <Node UUID> --property capabilities='boot_option:local'
- openstack baremetal node set <Node UUID> --instance-info capabilities='{"boot_option:"local", "secure_boot": "true"}'
+7. Set secure_boot:
+ openstack baremetal node set <Node UUID> --instance-info capabilities='{"secure_boot": "true"}'
 
 8. Set the hardware details to Ironic node properties:
  openstack baremetal node set <Node UUID> --property cpus=<No. of CPUs> --property memory_mb=<Memory size> --property local_gb=<local storage size> --property cpu_arch=<cpu architecture>
@@ -423,7 +409,7 @@ For example:
 14. Provision the OS:
  openstack baremetal node deploy <Node UUID>
 
-Once the OS provisioning is complete, it:
+Once the OS provisioning is complete, it
 Moves the ironic node provision state to active.
 Initiates the OS boot.
 The OS boots up in secure boot mode.
@@ -436,29 +422,21 @@ The OS boots up in secure boot mode.
 
 == Provisioning OS with Directed LAN boot configured ==
 
-1. Complete steps 1 through 9 of one of the following tasks:
-* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] with netboot option <br />
+1. Complete steps 1 through 8 of one of the following tasks:
+* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 * [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Provisioning-OS-with-secure-boot-enabled Provisioning OS with secure boot enabled] <br />
 
-2. Set directed lanboot in driver_info of the ironic node.
-For sdflex-ironic-driver version 1.0.0, use the following command
- openstack baremetal node set <node-uuid> --driver_info directed_lanboot=True 
-For sdflex-ironic-driver version 1.1.0 onwards, use the following command
+2. Set enable_directed_lanboot to True in driver_info of the ironic node.
  openstack baremetal node set <node-uuid> --driver_info enable_directed_lanboot=True 
-
-3. Set directed_lan_data in the driver_info of the ironic node.
-For sdflex-ironic-driver version 1.0.0, use the following command
- openstack baremetal node set <node-uuid> --driver_info directed_lanboot_data='{"UrlBootFile": "<tftp bootfile url>"}'
-For sdflex-ironic-driver version 1.1.0 onwards, use the following command
- openstack baremetal node set <node-uuid> --driver_info boot_file_path='{"UrlBootFile": "<tftp bootfile url>"}'
-Example for sdflex-ironic-driver version 1.0.0:
- openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lanboot=True
- openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info directed_lan_data='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
-Example for sdflex-ironic-driver version 1.1.0 onwards:
+For Example:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info enable_directed_lanboot=True
+
+3. Set boot_file_path in the driver_info of the ironic node.
+ openstack baremetal node set <node-uuid> --driver_info boot_file_path='{"UrlBootFile": "<tftp bootfile url>"}'
+For Example:
  openstack baremetal node set 138ded88-6d10-4d05-8a97-0e2875d7377e --driver_info boot_file_path='{"UrlBootFile":"tftp://1.2.3.4/tftpboot/bootx64.efi”}
 
-4. Continue with the remaining steps (steps 10 to 15) of the provision task. 
+4. Continue with the remaining steps (steps 9 to 14) of the provision task. 
 Once the provisioning is complete, OS boots up with Directed LAN boot configured.
 
 
@@ -582,7 +560,7 @@ Please refer to release specific [https://support.hpe.com/hpsc/swd/public/detail
 
 == RAID Configuration ==
 
-For more information about in-band RAID functionality, see "https://docs.openstack.org/ironic/wallaby/admin/raid.html#raid".<br />
+For more information about in-band RAID functionality, see "https://docs.openstack.org/ironic/zed/admin/raid.html#raid".<br />
 
 Here is an example to perform clean steps for RAID creation and RAID deletion with '''''ssacli''''' based RAID controllers when the Openstack Ironic node is in manage state.
 
@@ -669,7 +647,7 @@ The ''sdflex-redfish'' hardware type supports the in-band clean step ''erase_dev
 
 The disk erasure via ''shred'' is used to erase disks visible to the OS and its implementation is available in Ironic Python Agent. To erase disks connected to the Storage Controller, the respective Storage controller utility is used. Storage controller utilities support various erase methods. For more information on supported erase methods, see the respective controller utility documentation.
 
-This clean step ''erase_devices'' is supported when the agent ramdisk contains the '''sdflexutils ''' library. This clean step is performed as part of automated cleaning and it is disabled by default. See [https://docs.openstack.org/ironic/wallaby/admin/cleaning.html#inbandvsoutofbandcleaning 
+This clean step ''erase_devices'' is supported when the agent ramdisk contains the '''sdflexutils ''' library. This clean step is performed as part of automated cleaning and it is disabled by default. See [https://docs.openstack.org/ironic/zed/admin/cleaning.html#inbandvsoutofbandcleaning 
 In-band vs out-of-band] for more information on enabling/disabling a clean step.
 
 Clean step ''erase_devices'' can also be performed manually when the node is in ''manageable'' state and here is an example.
@@ -693,12 +671,12 @@ Clean step ''erase_devices'' can also be performed manually when the node is in 
  menuentry "master"  {
  configfile /$net_default_mac.conf
  }
-5. Complete steps 1 through 9 of one of the following OS provision tasks:
-* Installing an OS with Netboot as a boot option (refer to ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us HPE Superdome Flex Server OS Installation Guide’]) 
-* Provisioning OS with secure boot enabled (Follow these steps only if secureboot boot to be configured along with UEFI HTTP BOOT)
+5. Complete steps 1 through 8 of one of the following OS provision tasks:
+* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+* [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Provisioning-OS-with-secure-boot-enabled Provisioning OS with secure boot enabled] (Follow these steps only if secureboot boot to be configured along with UEFI HTTP BOOT) <br />
 6. Enable UEFI HTTP Boot
  openstack baremetal node set <Node UUID> --driver-info enable_uefi_httpboot=True
-7. Set Boot file path
+7. Set boot_file_path
  openstack baremetal node set <Node UUID> --driver-info boot_file_path='{"UrlBootFile":"http://<http root server>/<bootloader> "}'
 For example:
  openstack baremetal node set <Node UUID> --driver-info boot_file_path='{"UrlBootFile":"http://1.2.3.4/grubnetx64-2.02-Ubuntu.efi"}'
@@ -707,7 +685,7 @@ For example:
  openstack baremetal node set --driver-info pxe_template=<template-path> <Node UUID>
 For example:
  openstack baremetal node set --driver-info pxe_template='/home/ubuntu/uefi_http_boot_config.template'  138ded88-6d10-4d05-8a97-0e2875d7377e
-10. Continue with the remaining steps (steps 10 to 15) of the provision task. Once the provisioning is complete, OS boots up with UEFI HTTP Boot configured.
+10. Continue with the remaining steps (steps 9 to 14) of the provision task. Once the provisioning is complete, OS boots up with UEFI HTTP Boot configured.
 
 
 == Provisioning OS using Virtual Media ==
@@ -720,7 +698,7 @@ For example:
 * Add sdflex-redfish-vmedia as boot interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
  enabled_boot_interfaces = iscsi,direct,sdflex-redfish,sdflex-redfish-vmedia
-3. Create the Ironic node with sdflex-redfish-vmedia as a boot interface and complete steps of 1 through 9 [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]<br />
+3. Create the Ironic node with sdflex-redfish-vmedia as a boot interface and complete steps of 1 through 8 [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]<br />
 4. Update driver-info with the remote image share details.<br />
 For NFS share:
  openstack baremetal node set <NODE-UUID> --driver-info remote_image_share_type='nfs'
@@ -746,7 +724,7 @@ For example:
 For example:
  openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1'
 
-9. Complete steps 10 to 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. 
+9. Complete steps 9 to 14 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. 
 This will complete the OS provisioning through virtual media and the installed OS boots up on the system
 
 
@@ -783,20 +761,20 @@ The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf 
 == Boot from pre-provisioned Fiber Channel volume ==
 
 1. Pre-requisites:
-* Superdome Flex 280 server with at least one FC card which is connected to FC storage.
+* Superdome Flex / Superdome Flex 280 server with at least one FC card which is connected to FC storage.
 
 2. Configuration:
 * Add sdflex-redfish as deploy interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
  enabled_deploy_interfaces = fake,iscsi,direct,sdflex-redfish
 3. Attach the FC volume(pre-provisioned with OS) to Superdome Flex 280 nPar from  the FC storage <br />
-4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 13 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 12 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 5. Update the baremetal node with bfpv=true in the driver-info
  openstack baremetal node set <NODE_UUID> --driver-info bfpv='true'
 6. Add the root hint of the FC volume i.e. serial number of the volume which is attached to the baremetal. Serial number can be obtained by performing the inspection and [https://docs.openstack.org/project-deploy-guide/tripleo-docs/latest/provisioning/introspection_data.html introspection] on the ironic node.
  openstack baremetal node set <NODE_UUID> --property root_device='{"serial":"600c0ff0003c74492ec0865f01000000"}'
-7. Complete steps 14 and 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
-This will boot up the OS from the pre-provisioned FC volume on the Superdome Flex 280 nPar.
+7. Complete steps 13 and 14 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+This will boot up the OS from the pre-provisioned FC volume on the Superdome Flex / Superdome Flex 280 nPar.
 
 == DHCP less OS Provisioning ==
 Prerequisites: 
@@ -809,15 +787,11 @@ Add "sdflex-redfish-dhcpless" as boot interface in ironic.conf and restart the i
  [DEFAULT]
  enabled_boot_interfaces = pxe,sdflex-redfish,sdflex-redfish-vmedia,sdflex-redfish-dhcpless
 
-2.  Enroll Superdome Flex nPar as a baremetal node with "sdflex-redfish" as driver and "sdflex-redfish-dhcpless" as a boot interface and follow the steps 1 to 4 and 7 through 11 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+2.  Enroll Superdome Flex nPar as a baremetal node with "sdflex-redfish" as driver and "sdflex-redfish-dhcpless" as a boot interface and follow the steps 1 to 4 and 7 through 10 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 
-3. In Step 8 make sure to set local as boot_option.
+3. In Step 11, make sure to use Wholedisk Image only.
 
- openstack baremetal node set <NODE-UUID> --instance-info capabilities='{"boot_option":"local"}'
-
-4. In Step 11, make sure to use Wholedisk Image only.
-
-5. Add the network data to the baremetal node.
+4. Add the network data to the baremetal node.
 
  openstack baremetal node set <NODE_UUID> --network-data <network-data-script.json>
 
@@ -861,13 +835,13 @@ Sample contents of network-data-script.json
     ]
  }
 
-6. Add uefi bootable bootloader location in the driver info.<br/>
+5. Add uefi bootable bootloader location in the driver info.<br/>
 For example:
  openstack baremetal node set <NODE-UUID> --driver-info bootloader='http://1.2.3.4/bootloader.efi'
 
-7. Add required kernel_append params in the instance info.<br/>
+6. Add required kernel_append params in the instance info.<br/>
 For example:
 
  openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1 ipv6.disable=1'
 
-8. Complete steps 12 and 15 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br/>
+7. Complete steps 11 to 14 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br/>
