@@ -1,5 +1,11 @@
 == sdflex-ironic-driver Releasenotes ==
 
+=== Version 1.5.1 ===
+
+New Features / Enhancements:
+* Support event subscription management
+* Support anaconda (ISO) based deploy for RHEL Operating systems
+
 === Version 1.5.0 ===
 
 New Features / Enhancements:
