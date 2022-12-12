@@ -12,25 +12,17 @@
 </tr>
 
 <tr>
-<td> RAID configuration support for the Tri-Mode controller <br />
-'''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives***</td>
-<td> Parity </td>
+<td> Support for Event subscription management</td>
 <td> New </td>
+<td> X </td>
 </tr>
 
 <tr>
-<td> Hardware disk erase support for the Tri-Mode controller <br />
-'''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives***</td>
-<td> Parity </td>
+<td> Support for Anaconda (ISO) based OS provisioning for RHEL OSes</td>
 <td> New </td>
+<td> X </td>
 </tr>
 
-<tr>
-<td> '''Deploy Steps''' support for RAID configuration, <br />
-SUM based IO firmware update and BIOS settings </td>
-<td> Parity </td>
-<td> New </td>
-</tr>
 
 <tr>
 <td> Support for OpenStack Ironic release '''Zed'''</td>
@@ -41,6 +33,27 @@ SUM based IO firmware update and BIOS settings </td>
 <tr>
 <td> Support for OpenStack Ironic release '''Wallaby'''</td>
 <td> X </td>
+<td> New </td>
+</tr>
+
+<tr>
+<td> RAID configuration support for the Tri-Mode controller <br />
+'''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives</td>
+<td> Parity </td>
+<td> New </td>
+</tr>
+
+<tr>
+<td> Hardware disk erase support for the Tri-Mode controller <br />
+'''Adaptec SmartRAID Ultra 3258P-32i /e''' including NVMe drives</td>
+<td> Parity </td>
+<td> New </td>
+</tr>
+
+<tr>
+<td> '''Deploy Steps''' support for RAID configuration, <br />
+SUM based IO firmware update and BIOS settings </td>
+<td> Parity </td>
 <td> New </td>
 </tr>
 
@@ -125,6 +138,18 @@ SUM based IO firmware update and BIOS settings </td>
 <td> Features </td>
 <td> Version 1.5.x </td>
 <td> 1.4.x </td>
+</tr>
+
+<tr>
+<td> Support for Event subscription management</td>
+<td> New </td>
+<td> X </td>
+</tr>
+
+<tr>
+<td> Support for Anaconda (ISO) based OS provisioning for RHEL OSes</td>
+<td> New </td>
+<td> X </td>
 </tr>
 
 <tr>
@@ -766,7 +791,7 @@ The default location for log data is "/var/log/ironic/deploy". Edit ironic.conf 
 2. Configuration:
 * Add sdflex-redfish as deploy interface in ironic.conf and restart the ironic conductor service
  [DEFAULT]
- enabled_deploy_interfaces = fake,iscsi,direct,sdflex-redfish
+ enabled_deploy_interfaces = fake,direct,sdflex-redfish
 3. Attach the FC volume(pre-provisioned with OS) to Superdome Flex 280 nPar from  the FC storage <br />
 4. Enroll Superdome Flex 280 nPar as a baremetal node with "sdflex-redfish"  as driver and "sdflex-redfish" as deploy interface and follow the steps 1 through 12 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
 5. Update the baremetal node with bfpv=true in the driver-info
@@ -845,3 +870,69 @@ For example:
  openstack baremetal node set <NODE-UUID> --instance-info kernel_append_params='earlyprintk=ttyS0,115200 console=ttyS0,115200 erst_disable ipa-debug=1 ipv6.disable=1'
 
 7. Complete steps 11 to 14 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br/>
+
+== Event subscription management ==
+Event subscription management support the following event subscription methods: 
+* create_subscription</br>
+* delete_subscription</br>
+* get_all_subscriptions
+* get_subscription</br>
+
+'''Usage procedure:'''<br/>
+1. Ironic Configuration: <br/>
+Add "sdflex-redfish" as vendor interface in ironic.conf and restart the ironic conductor service
+ [DEFAULT]
+ enabled_vendor_interfaces = sdflex-redfish,no-vendor
+
+2. Enroll Superdome Flex nPar as a baremetal node with "sdflex-redfish" as driver and "sdflex-redfish" as a vendor interface<br/>
+3. Move the provisioning state to '''manageable''' using the command
+ baremetal node manage <NODE UUID>
+4. Obtain Ironic condoctor token
+ TOKEN=$(openstack --os-cloud devstack-admin token issue -f value -c id)
+5. create subscription
+ curl -i -X POST -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://<IRONIC-CONDUCTOR-IP>/baremetal/v1/nodes/<NODE-UUID>/vendor_passthru?method=create_subscription -d '{"Destination": "https://<WEB-SERVER-IP>/<LOCATION-IN-THE-WEB-SERVER>","Context": "<context>","args": "<args>"}'
+For Example:
+ curl -i -X POST -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://2.2.2.2/baremetal/v1/nodes/fccf4d02-7b86-4211-975e-95bc584e29b5/vendor_passthru?method=create_subscription -d '{"Destination": "https://2.2.2.3/event_logger","Context": "openstack-cli","args": "Redfish"}'
+6. Get all susbscriptions
+ curl -i -X GET -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://<IRONIC-CONDUCTOR-IP>/baremetal/v1/nodes/<NODE-UUID>/vendor_passthru?method=get_all_subscriptions
+For Example:
+ curl -i -X GET -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://1.1.1.1/baremetal/v1/nodes/fccf4d02-7b86-4211-975e-95bc584e29b5/vendor_passthru?method=get_all_subscriptions
+7. Get a specific subscription
+ curl -i -X GET -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://<IRONIC-CONDUCTOR-IP>/baremetal/v1/nodes/<NODE-UUID>/vendor_passthru?method=get_subscription -d '{"id": "<SUBSCRIPTION-ID>"}'
+<br/>For Example:
+ curl -i -X GET -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://1.1.1.1/baremetal/v1/nodes/fccf4d02-7b86-4211-975e-95bc584e29b5/vendor_passthru?method=get_subscription -d '{"id": "de39420d4d714ef894007377548fdd1d"}'
+8. Delete subscription
+ curl -i -X DELETE -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://<IRONIC-CONDUCTOR-IP>/baremetal/v1/nodes/<NODE-UUID>/vendor_passthru?method=delete_subscription -d '{"id": "<SUBSCRIPTION-ID>"}' <br />
+For Example:
+ curl -i -X DELETE -H 'X-OpenStack-Ironic-API-Version: latest' -H 'X-Auth-Token: $TOKEN' -H 'Content-Type: application/json' -H 'Accept: application/json'  http://1.1.1.1/baremetal/v1/nodes/fccf4d02-7b86-4211-975e-95bc584e29b5/vendor_passthru?method=delete_subscription -d '{"id": "de39420d4d714ef894007377548fdd1d"}'
+See [https://docs.openstack.org/ironic/latest/admin/drivers/redfish.html#:~:text=Node%20Vendor%20Passthru%20Methods%C2%B6 Vendor Passthru Methods] for more information<br />
+
+== Anaconda (ISO) based OS provisioning for RHEL OSes ==
+Deployment with ``anaconda`` deploy interface is supported by ``sdflex-redfish`` hardware type and works with ``pxe`` boot interface.  See [https://docs.openstack.org/ironic/latest/admin/anaconda-deploy-interface.html Deploy with anaconda deploy interface] for more information<br />
+
+'''Usage procedure:'''<br/>
+1. Ironic Configuration: <br/>
+Add "anaconda" as deploy interface in ironic.conf and restart the ironic conductor service
+ [DEFAULT]
+ enabled_deploy_interfaces = direct,anaconda
+2. Enroll Superdome Flex nPar as a baremetal node with "sdflex-redfish" as driver and "anaconda" as a deploy interface<br/>
+3. Complete steps 1 through 8 of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic] <br />
+4. set boot_option to '''kickstart'''
+ openstack baremetal node set --instance-info capabilities='{"boot_option": "kickstart"}' <NODE-UUID>
+5. Mount the required RHEL OS ISO on to a directory in a web server location
+6. update the instance-info details
+ openstack baremetal node set --instance-info image_source=http://<WEB-SERVER-IP-AND-PORT>/<MOUNT-POINT-OF-THE-ISO>/ <NODE-UUID>
+ openstack baremetal node set --instance-info root_gb=25 <NODE-UUID>
+ openstack baremetal node set --instance-info kernel=http://<WEB-SERVER-IP-AND-PORT>/<MOUNT-POINT-OF-THE-ISO>/images/pxeboot/vmlinuz --instance-info ramdisk=http://<WEB-SERVER-IP-AND-PORT>/<MOUNT-POINT-OF-THE-ISO>/images/pxeboot/initrd.img <NODE-UUID>
+ openstack baremetal node set --instance-info ks_template=http://<WEB-SERVER-IP-AND-PORT>/ks.cfg.template <NODE-UUID>
+For Example:
+ openstack baremetal node set --instance-info image_source=http://1.1.1.1:8010/RHEL85mnt/ fccf4d02-7b86-4211-975e-95bc584e29b5
+ openstack baremetal node set --instance-info root_gb=25 fccf4d02-7b86-4211-975e-95bc584e29b5
+ openstack baremetal node set --instance-info kernel=http://1.1.1.1:8010/RHEL85mnt/images/pxeboot/vmlinuz --instance-info ramdisk=http://1.1.1.1:8010/RHEL85mnt/images/pxeboot/initrd.img fccf4d02-7b86-4211-975e-95bc584e29b5
+ openstack baremetal node set --instance-info ks_template=http://1.1.1.1:8010/ks.cfg.template fccf4d02-7b86-4211-975e-95bc584e29b5
+'''NOTE: '''
+*See sample [https://opendev.org/openstack/ironic/src/branch/master/ironic/drivers/modules/ks.cfg.template ks.cfg.template]
+*No need to provide the deploy_ramdisk and deploy_kernel in the driver_info as it is Anaconda based OS provisioning
+6. Continue with the steps (steps 11 to 14) of [https://github.com/HewlettPackard/sdflex-ironic-driver/wiki#Installing-the-Operating-System-using-OpenStack-Ironic Installing the Operating System using OpenStack Ironic]. Once the provisioning is complete, installed OS boots up on the node.
+<br />'''NOTE:'''
+*Anaconda based provisioning is also supported for Directed LAN boot and Secureboot. The above procedure remains same for Directed LAN Boot and  Secure boot apart from the specific steps stated in the respective sections of Directed LAN boot and Secure boot.
